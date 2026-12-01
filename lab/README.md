@@ -8,13 +8,14 @@ repository; only the results stay outside it, on the data disk (`/media/labdatos
 ## Why a verbatim copy
 
 E12 is paired with E11: same random initialisation (seed 1), same batch order, same physics points, same code, a
-different loss. That pairing holds only if the code is the code E11 ran with, so the 33 files listed in
+different loss. That pairing holds only if the code is the code E11 ran with, so the 34 files listed in
 `MANIFEST.sha256` are not edited. The directory layout is kept as it was because the scripts find each other through
 `sys.path` entries relative to their own location (`HERE`, `HERE.parent / "VMP20"`, ...).
 
 - `MANIFEST.sha256`: SHA-256 of every copied file (25 modules of the import closure of `e11_desde_cero.py`,
-  `eval_e11_374.py`, `eval_e11_ventana.py`, `split/make_fixed_split.py`, and the five JSON inputs the modules read
-  next to their own code). `pilot` resolves to `VMP22_fisica_pareada/pilot.py` (workstation:
+  `eval_e11_374.py`, `eval_e11_ventana.py`, `split/make_fixed_split.py`, `H02/features.py`, which
+  `UJ/ba/ujnet.py` loads by file path rather than by import, and the five JSON inputs the modules read next to
+  their own code). `pilot` resolves to `VMP22_fisica_pareada/pilot.py` (workstation:
   `VMP22_pareado_fisica150/pilot.py`, sha256 `5a44e98a...`).
 - `check_ws_identity.sh`: run it on the workstation before any E12 launch; it checks this copy against the manifest
   and the workstation tree E11 ran from against the same manifest.
