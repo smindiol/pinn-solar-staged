@@ -34,10 +34,14 @@ LOGGED_ONLY = ("continuidad_p",)
 
 
 def split_terms(phys: Mapping) -> dict:
-    """Return the physics terms with the logged-only ones detached; all five keys are kept for the record."""
-    missing = set(PHYS_E11) - set(phys)
-    if missing:
-        raise KeyError(f"physics terms missing: {sorted(missing)}")
+    """Return the physics terms with the logged-only ones detached; all five keys are kept for the record.
+
+    The keys must be exactly E11's five terms: a missing term or an extra one (which E11 would have summed and E12
+    would silently drop) breaks the pairing with E11 and is refused.
+    """
+    missing, extra = set(PHYS_E11) - set(phys), set(phys) - set(PHYS_E11)
+    if missing or extra:
+        raise KeyError(f"physics terms must be exactly {PHYS_E11}; missing {sorted(missing)}, extra {sorted(extra)}")
     return {k: (t.detach() if k in LOGGED_ONLY else t) for k, t in phys.items()}
 
 
@@ -47,6 +51,11 @@ def physics_loss(terms: Mapping):
 
 
 def continuity_identity(terms: Mapping) -> float:
-    """|C_n - C_p| / C_n of the two continuity terms (0 when they coincide, as the decoder implies)."""
+    """|C_n - C_p| / C_n of the two continuity terms (0 when they coincide, as the decoder implies).
+
+    Always a relative difference: when C_n is 0 it is 0 if C_p is also 0 and infinite otherwise.
+    """
     cn, cp = float(terms["continuidad_n"]), float(terms["continuidad_p"])
-    return abs(cn - cp) / cn if cn else abs(cn - cp)
+    if cn == 0:
+        return 0.0 if cp == 0 else float("inf")
+    return abs(cn - cp) / cn

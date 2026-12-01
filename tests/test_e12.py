@@ -27,6 +27,8 @@ def test_hole_continuity_is_detached_and_kept_for_logging():
     assert all(out[k].requires_grad for k in e12.GRADIENT_TERMS)
     with pytest.raises(KeyError):
         e12.split_terms({k: v for k, v in raw.items() if k != "transporte_p"})
+    with pytest.raises(KeyError):
+        e12.split_terms({**raw, "robin": torch.tensor(1.0, requires_grad=True)})
 
 
 def test_physics_loss_sums_only_gradient_terms():
@@ -45,3 +47,5 @@ def test_physics_loss_sums_only_gradient_terms():
 def test_continuity_identity_is_relative_difference():
     assert e12.continuity_identity(_terms(2.0, 2.0)) == 0.0
     assert e12.continuity_identity(_terms(2.0, 2.2)) == pytest.approx(0.1)
+    assert e12.continuity_identity(_terms(0.0, 0.0)) == 0.0
+    assert e12.continuity_identity(_terms(0.0, 1.0)) == float("inf")
