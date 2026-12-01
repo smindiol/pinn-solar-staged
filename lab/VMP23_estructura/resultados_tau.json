@@ -1,0 +1,410 @@
+{
+ "definition": "tau_k for the continuous physics residuals, measured on the stored dPV solution (operator, 2026-11-28).\n\nThe VMP23 physics loss evaluates the continuous residuals of pilot.measurements at points. Here the same five\nresiduals are evaluated on the dPV solution itself, with the deltapv-stencil labels of evaluar_N.labels:\n  poisson        -eps phi''_i - (p_i - n_i + N_dop,i)\n  continuidad_n  Jn'_i + G_i - R_i\n  continuidad_p  Jp'_i - G_i + R_i\n  transporte_n   Jn_i - mu_n n_i phi_n'_i\n  transporte_p   Jp_i - mu_p p_i phi_p'_i\ntau_k = max over train devices of the per-device RMSE over every valid voltage (complete curves) and the masked\ninterior nodes; the same definition as the earlier SG audit (resultados_train.json). Three masks:\n  interior        nodes 2..N-1 (the current physics set P_d; s_j lies between two nodes)\n  no_junction     interior minus the two junction-adjacent nodes jl, jr\n  no_junction_2   interior minus jl-1, jl, jr, jr+1\nAlso p99 and median of the per-device RMSE, and the window-only (MPP) states. Writes resultados_tau.json.\n",
+ "sg_tau_previous": {
+  "poisson": 1.1315579853428813e-11,
+  "continuidad_n": 5.920703659157834e-16,
+  "continuidad_p": 5.64465992954321e-16,
+  "transporte_n": 1.0583631583505083e-17,
+  "transporte_p": 2.134941706943184e-16
+ },
+ "splits": {
+  "train": {
+   "devices": 1566,
+   "all": {
+    "interior": {
+     "poisson": {
+      "max": 1.1315579858168446e-11,
+      "p99": 5.8774243618533474e-12,
+      "median": 5.523222197832278e-13,
+      "argmax_uid": 1502
+     },
+     "continuidad_n": {
+      "max": 5.920704043577224e-16,
+      "p99": 1.2535760274779641e-16,
+      "median": 1.6164685287008958e-18,
+      "argmax_uid": 1325
+     },
+     "continuidad_p": {
+      "max": 5.638673488510136e-16,
+      "p99": 2.461041092292426e-16,
+      "median": 6.9236355508740645e-18,
+      "argmax_uid": 1270
+     },
+     "transporte_n": {
+      "max": 3.5246107560501654e-09,
+      "p99": 1.7444267148507376e-09,
+      "median": 4.2298459956057544e-11,
+      "argmax_uid": 203
+     },
+     "transporte_p": {
+      "max": 1.366523167774785e-07,
+      "p99": 8.360802758412573e-09,
+      "median": 1.760499371089616e-10,
+      "argmax_uid": 929
+     }
+    },
+    "no_junction": {
+     "poisson": {
+      "max": 1.1225900052637371e-11,
+      "p99": 5.298068188128631e-12,
+      "median": 4.332507459577783e-13,
+      "argmax_uid": 1502
+     },
+     "continuidad_n": {
+      "max": 5.932595531346894e-16,
+      "p99": 1.2560986259670003e-16,
+      "median": 1.6156708313859921e-18,
+      "argmax_uid": 1325
+     },
+     "continuidad_p": {
+      "max": 5.648416870368722e-16,
+      "p99": 2.4443870586683465e-16,
+      "median": 6.936620404078779e-18,
+      "argmax_uid": 1270
+     },
+     "transporte_n": {
+      "max": 3.1390769679919577e-09,
+      "p99": 1.3231634042453087e-09,
+      "median": 3.6624493430723764e-11,
+      "argmax_uid": 203
+     },
+     "transporte_p": {
+      "max": 1.1789239318114353e-08,
+      "p99": 4.73618855648448e-09,
+      "median": 1.4807862246157264e-10,
+      "argmax_uid": 203
+     }
+    },
+    "no_junction_2": {
+     "poisson": {
+      "max": 1.1145259430157928e-11,
+      "p99": 4.5430657783828435e-12,
+      "median": 3.4482011096440594e-13,
+      "argmax_uid": 1502
+     },
+     "continuidad_n": {
+      "max": 5.944552478908671e-16,
+      "p99": 1.2586353013695675e-16,
+      "median": 1.6188527440030261e-18,
+      "argmax_uid": 1325
+     },
+     "continuidad_p": {
+      "max": 5.657526389171443e-16,
+      "p99": 2.448877819572137e-16,
+      "median": 6.853521666325018e-18,
+      "argmax_uid": 1270
+     },
+     "transporte_n": {
+      "max": 2.591560899508088e-09,
+      "p99": 9.95440501898351e-10,
+      "median": 3.2680537951614236e-11,
+      "argmax_uid": 203
+     },
+     "transporte_p": {
+      "max": 5.822536250355316e-09,
+      "p99": 2.978714935262815e-09,
+      "median": 1.364343040725423e-10,
+      "argmax_uid": 695
+     }
+    }
+   },
+   "window": {
+    "interior": {
+     "poisson": {
+      "max": 7.104954990393569e-12,
+      "p99": 4.943039465148861e-12,
+      "median": 4.797015001686392e-13,
+      "argmax_uid": 546
+     },
+     "continuidad_n": {
+      "max": 5.825696851902605e-16,
+      "p99": 1.4402931462195926e-16,
+      "median": 1.245095011674088e-18,
+      "argmax_uid": 1325
+     },
+     "continuidad_p": {
+      "max": 7.302073906167138e-16,
+      "p99": 3.339047520227718e-16,
+      "median": 6.830856878926704e-18,
+      "argmax_uid": 1270
+     },
+     "transporte_n": {
+      "max": 2.7081671565130565e-09,
+      "p99": 9.860263312310103e-10,
+      "median": 2.8683485433338513e-11,
+      "argmax_uid": 203
+     },
+     "transporte_p": {
+      "max": 1.5211138656897216e-08,
+      "p99": 3.683888929400693e-09,
+      "median": 1.2355414014149626e-10,
+      "argmax_uid": 860
+     }
+    },
+    "no_junction": {
+     "poisson": {
+      "max": 6.4103983092571245e-12,
+      "p99": 4.165720867201189e-12,
+      "median": 3.58837723372216e-13,
+      "argmax_uid": 546
+     },
+     "continuidad_n": {
+      "max": 5.837351283281872e-16,
+      "p99": 1.4283969890488337e-16,
+      "median": 1.2466758749636102e-18,
+      "argmax_uid": 1325
+     },
+     "continuidad_p": {
+      "max": 7.315666462012824e-16,
+      "p99": 3.345106427394429e-16,
+      "median": 6.825137782956281e-18,
+      "argmax_uid": 1270
+     },
+     "transporte_n": {
+      "max": 1.3185404251920285e-09,
+      "p99": 5.665878661091285e-10,
+      "median": 2.3269228054051905e-11,
+      "argmax_uid": 524
+     },
+     "transporte_p": {
+      "max": 2.4733126475357066e-09,
+      "p99": 1.748820848527886e-09,
+      "median": 1.0040710410141608e-10,
+      "argmax_uid": 490
+     }
+    },
+    "no_junction_2": {
+     "poisson": {
+      "max": 5.6350881933553164e-12,
+      "p99": 3.356861416750049e-12,
+      "median": 2.759401171274617e-13,
+      "argmax_uid": 546
+     },
+     "continuidad_n": {
+      "max": 5.849060722489429e-16,
+      "p99": 1.4308206651347207e-16,
+      "median": 1.2491589249691797e-18,
+      "argmax_uid": 1325
+     },
+     "continuidad_p": {
+      "max": 7.328158955289597e-16,
+      "p99": 3.350846886558867e-16,
+      "median": 6.804437187468346e-18,
+      "argmax_uid": 1270
+     },
+     "transporte_n": {
+      "max": 8.688976692602947e-10,
+      "p99": 3.640184640222402e-10,
+      "median": 1.9583288207304984e-11,
+      "argmax_uid": 524
+     },
+     "transporte_p": {
+      "max": 1.3720507771570363e-09,
+      "p99": 1.0067508928130993e-09,
+      "median": 8.827866949676106e-11,
+      "argmax_uid": 506
+     }
+    }
+   }
+  },
+  "val": {
+   "devices": 195,
+   "all": {
+    "interior": {
+     "poisson": {
+      "max": 5.5284354095811514e-12,
+      "p99": 5.423350210146863e-12,
+      "median": 7.667196387789169e-13,
+      "argmax_uid": 50
+     },
+     "continuidad_n": {
+      "max": 2.0469050668833984e-16,
+      "p99": 1.0861063908953717e-16,
+      "median": 2.20079977537069e-18,
+      "argmax_uid": 147
+     },
+     "continuidad_p": {
+      "max": 7.972506459292591e-16,
+      "p99": 2.7776775617119515e-16,
+      "median": 1.615848209213321e-17,
+      "argmax_uid": 172
+     },
+     "transporte_n": {
+      "max": 3.3732811322316676e-09,
+      "p99": 1.8957856318469664e-09,
+      "median": 5.2263781201962726e-11,
+      "argmax_uid": 10
+     },
+     "transporte_p": {
+      "max": 5.697335463735377e-08,
+      "p99": 1.2292221554135899e-08,
+      "median": 2.2670816307954046e-10,
+      "argmax_uid": 9
+     }
+    },
+    "no_junction": {
+     "poisson": {
+      "max": 4.94831261253266e-12,
+      "p99": 4.734479507691473e-12,
+      "median": 5.402458288363203e-13,
+      "argmax_uid": 50
+     },
+     "continuidad_n": {
+      "max": 2.0488361565941648e-16,
+      "p99": 1.0874524609752939e-16,
+      "median": 2.205227957663792e-18,
+      "argmax_uid": 147
+     },
+     "continuidad_p": {
+      "max": 7.987134799266446e-16,
+      "p99": 2.7826126808071564e-16,
+      "median": 1.5788948035958214e-17,
+      "argmax_uid": 172
+     },
+     "transporte_n": {
+      "max": 2.9478110995668232e-09,
+      "p99": 1.250552329253116e-09,
+      "median": 3.854982946236959e-11,
+      "argmax_uid": 10
+     },
+     "transporte_p": {
+      "max": 6.754295303600148e-09,
+      "p99": 4.334511697954416e-09,
+      "median": 1.8256171934255783e-10,
+      "argmax_uid": 10
+     }
+    },
+    "no_junction_2": {
+     "poisson": {
+      "max": 4.309000658475935e-12,
+      "p99": 4.005576579688738e-12,
+      "median": 4.09255592105488e-13,
+      "argmax_uid": 50
+     },
+     "continuidad_n": {
+      "max": 2.050798712341278e-16,
+      "p99": 1.0840462213102636e-16,
+      "median": 2.209660416594517e-18,
+      "argmax_uid": 147
+     },
+     "continuidad_p": {
+      "max": 7.999361872706028e-16,
+      "p99": 2.7796608173962025e-16,
+      "median": 1.5820431373938892e-17,
+      "argmax_uid": 172
+     },
+     "transporte_n": {
+      "max": 2.3628492186492213e-09,
+      "p99": 1.0711770101777197e-09,
+      "median": 3.398715844959802e-11,
+      "argmax_uid": 10
+     },
+     "transporte_p": {
+      "max": 3.3976634350503316e-09,
+      "p99": 2.150862686317673e-09,
+      "median": 1.639733464471891e-10,
+      "argmax_uid": 65
+     }
+    }
+   },
+   "window": {
+    "interior": {
+     "poisson": {
+      "max": 4.669009507772918e-12,
+      "p99": 4.476258241399457e-12,
+      "median": 6.602104491505948e-13,
+      "argmax_uid": 50
+     },
+     "continuidad_n": {
+      "max": 2.0766160351082668e-16,
+      "p99": 1.3794607034331293e-16,
+      "median": 1.2865644817121579e-18,
+      "argmax_uid": 147
+     },
+     "continuidad_p": {
+      "max": 9.991699956921182e-16,
+      "p99": 3.518548344731327e-16,
+      "median": 1.0028378408325211e-17,
+      "argmax_uid": 172
+     },
+     "transporte_n": {
+      "max": 2.190419295975189e-09,
+      "p99": 1.031869007789964e-09,
+      "median": 3.929422709896942e-11,
+      "argmax_uid": 10
+     },
+     "transporte_p": {
+      "max": 7.135067653008369e-09,
+      "p99": 4.433702050539581e-09,
+      "median": 1.5121105786458763e-10,
+      "argmax_uid": 9
+     }
+    },
+    "no_junction": {
+     "poisson": {
+      "max": 3.967806835485199e-12,
+      "p99": 3.755304517890781e-12,
+      "median": 4.847132296740394e-13,
+      "argmax_uid": 50
+     },
+     "continuidad_n": {
+      "max": 2.0783110222533635e-16,
+      "p99": 1.3690415901687845e-16,
+      "median": 1.2891556047731651e-18,
+      "argmax_uid": 147
+     },
+     "continuidad_p": {
+      "max": 1.0009939519238939e-15,
+      "p99": 3.525078933941964e-16,
+      "median": 1.0043356245669645e-17,
+      "argmax_uid": 172
+     },
+     "transporte_n": {
+      "max": 9.87773239442159e-10,
+      "p99": 6.717585300836519e-10,
+      "median": 3.105530320746913e-11,
+      "argmax_uid": 10
+     },
+     "transporte_p": {
+      "max": 2.266004458364385e-09,
+      "p99": 1.7625333243295436e-09,
+      "median": 1.1666053164456337e-10,
+      "argmax_uid": 65
+     }
+    },
+    "no_junction_2": {
+     "poisson": {
+      "max": 3.1870322122433338e-12,
+      "p99": 3.033110079358364e-12,
+      "median": 3.3914631464043037e-13,
+      "argmax_uid": 50
+     },
+     "continuidad_n": {
+      "max": 2.080129083547438e-16,
+      "p99": 1.353260302900954e-16,
+      "median": 1.2917622217666896e-18,
+      "argmax_uid": 147
+     },
+     "continuidad_p": {
+      "max": 1.0025017790805545e-15,
+      "p99": 3.5313765751321188e-16,
+      "median": 1.0052886885870943e-17,
+      "argmax_uid": 172
+     },
+     "transporte_n": {
+      "max": 5.629171821778652e-10,
+      "p99": 3.3192173824076796e-10,
+      "median": 2.3586514664200095e-11,
+      "argmax_uid": 6
+     },
+     "transporte_p": {
+      "max": 1.2385843570915485e-09,
+      "p99": 1.0847138629374506e-09,
+      "median": 1.0236878635729811e-10,
+      "argmax_uid": 46
+     }
+    }
+   }
+  }
+ }
+}

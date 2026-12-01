@@ -1,0 +1,145 @@
+{
+ "definition": "Base error of the stored dPV solution in the two Robin contact relations (operator, 2026-11-28).\n\nRelations (deltapv bcond rows, dimensionless, q = 1):\n  robin_n   Jn(0) - Snl (n(0) - neq(0)),   neq(0) = Nc exp(Chi + phi0)\n  robin_p   Jp(L) - Spr (p(L) - peq(L)),   peq(L) = Nv exp(-Chi - Eg - phiL)\nn(0), p(L) from the stored potentials (dd.n_density / p_density). The current at the contact in two forms:\n  face   the first / last stored face current (deltapv's own row)\n  node   linear extrapolation of the face currents to the contact node, 1.5 J_f0 - 0.5 J_f1 (what a network\n         evaluated at s = 0 or s = 1 would be compared with)\ntau = max over devices of the per-device RMSE over every valid voltage (complete curves), as tau_continuo.\nAlso median, p99, the same relative to Jgen, and the sensitivity of the residual to an error in phi_n(0)\n(d residual / d phi_n(0) = Snl n(0)) and phi_p(L) (Spr p(L)). Writes resultados_tau_contacto.json.\n",
+ "splits": {
+  "train": {
+   "sensitivity_per_kT_over_Jgen": {
+    "robin_n": {
+     "median": 1548772.7745179273,
+     "p99": 44841537.09504507,
+     "max": 57213347.86886254
+    },
+    "robin_p": {
+     "median": 2864446.8644358194,
+     "p99": 68840448.08970265,
+     "max": 112712180.06395876
+    }
+   },
+   "face": {
+    "robin_n": {
+     "tau_max": 1.4105517092869733e-12,
+     "device_rmse": {
+      "median": 3.938896180381274e-16,
+      "p99": 1.698688873283305e-14,
+      "max": 1.4105517092869733e-12
+     },
+     "abs_over_Jgen_states": {
+      "median": 1.0134872872609395e-08,
+      "p99": 5.772252797443849e-07,
+      "max": 0.0003127810041988466
+     }
+    },
+    "robin_p": {
+     "tau_max": 5.195523090929978e-13,
+     "device_rmse": {
+      "median": 8.565410452571723e-16,
+      "p99": 3.069586505061736e-14,
+      "max": 5.195523090929978e-13
+     },
+     "abs_over_Jgen_states": {
+      "median": 2.167204582911658e-08,
+      "p99": 1.5437085980485144e-06,
+      "max": 0.00014747658568654167
+     }
+    }
+   },
+   "node": {
+    "robin_n": {
+     "tau_max": 2.542433609298433e-10,
+     "device_rmse": {
+      "median": 7.619257674431505e-11,
+      "p99": 2.0252553316493428e-10,
+      "max": 2.542433609298433e-10
+     },
+     "abs_over_Jgen_states": {
+      "median": 0.0031750814863120234,
+      "p99": 0.006448510565574784,
+      "max": 0.017426842085661105
+     }
+    },
+    "robin_p": {
+     "tau_max": 1.5158794064068133e-10,
+     "device_rmse": {
+      "median": 8.681112324231056e-12,
+      "p99": 5.554461258625786e-11,
+      "max": 1.5158794064068133e-10
+     },
+     "abs_over_Jgen_states": {
+      "median": 0.00017094124497664723,
+      "p99": 0.0031138840580284704,
+      "max": 0.016139302487926405
+     }
+    }
+   }
+  },
+  "val": {
+   "sensitivity_per_kT_over_Jgen": {
+    "robin_n": {
+     "median": 1601788.0237930221,
+     "p99": 42291161.54174511,
+     "max": 49381277.66268423
+    },
+    "robin_p": {
+     "median": 5582362.210795084,
+     "p99": 78304492.9181241,
+     "max": 80363555.40453345
+    }
+   },
+   "face": {
+    "robin_n": {
+     "tau_max": 5.44368029090629e-14,
+     "device_rmse": {
+      "median": 4.0420115903753574e-16,
+      "p99": 1.252469157833994e-14,
+      "max": 5.44368029090629e-14
+     },
+     "abs_over_Jgen_states": {
+      "median": 1.1600100640256045e-08,
+      "p99": 6.184725307762159e-07,
+      "max": 1.0236843266626249e-05
+     }
+    },
+    "robin_p": {
+     "tau_max": 1.35082487645112e-12,
+     "device_rmse": {
+      "median": 1.5574729089372057e-15,
+      "p99": 4.0556168487854305e-14,
+      "max": 1.35082487645112e-12
+     },
+     "abs_over_Jgen_states": {
+      "median": 4.264136175048641e-08,
+      "p99": 1.5945944128499787e-06,
+      "max": 0.00033959503196994925
+     }
+    }
+   },
+   "node": {
+    "robin_n": {
+     "tau_max": 2.25375981590896e-10,
+     "device_rmse": {
+      "median": 7.644200268119049e-11,
+      "p99": 1.8919281069439434e-10,
+      "max": 2.25375981590896e-10
+     },
+     "abs_over_Jgen_states": {
+      "median": 0.0031611220486147144,
+      "p99": 0.006484010486773342,
+      "max": 0.009029860989696247
+     }
+    },
+    "robin_p": {
+     "tau_max": 8.505456963619865e-11,
+     "device_rmse": {
+      "median": 7.675208546996954e-12,
+      "p99": 5.705080947381941e-11,
+      "max": 8.505456963619865e-11
+     },
+     "abs_over_Jgen_states": {
+      "median": 0.0001697018479241261,
+      "p99": 0.0030482740059534583,
+      "max": 0.0110432807872767
+     }
+    }
+   }
+  }
+ }
+}

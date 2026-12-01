@@ -1,0 +1,141 @@
+{
+ "definition": "Base error of the transport relation evaluated at the faces, deltapv layout (operator, 2026-11-28).\n\nDerivative labels live on the faces, as deltapv computes them: D_f = (u_{i+1} - u_i) / h_i at x_f = (x_i + x_{i+1}) / 2.\nThe stored currents are already face quantities. Transport at face f:\n  transporte_n   Jn_f - mu_n n_f D_f(phi_n)\n  transporte_p   Jp_f - mu_p p_f D_f(phi_p)\nn_f, p_f are the densities at the face position under linear interpolation of the potentials (what a network\nevaluated at x_f sees when its potentials are locally linear): n_f = sqrt(n_i n_{i+1}) (geometric); the arithmetic\nmean is reported as a comparison. Face masks: all faces; without the junction face (jl, jr); without the five\nfaces that touch nodes jl-1..jr+1. tau = max over devices of the per-device RMSE over complete curves.\nWrites resultados_tau_caras.json.\n",
+ "splits": {
+  "train": {
+   "all_faces": {
+    "transporte_n_geo": {
+     "max": 4.980545902571028e-10,
+     "p99": 2.947471844844967e-10,
+     "median": 1.045878413008059e-11
+    },
+    "transporte_p_geo": {
+     "max": 4.343454513862105e-09,
+     "p99": 1.0881508859310767e-09,
+     "median": 4.414427679208791e-11
+    },
+    "transporte_n_arit": {
+     "max": 3.5182855665301744e-09,
+     "p99": 1.7350698117880113e-09,
+     "median": 3.850596308687107e-11
+    },
+    "transporte_p_arit": {
+     "max": 1.3648360701437584e-07,
+     "p99": 8.310636012054801e-09,
+     "median": 1.5889918533985763e-10
+    }
+   },
+   "no_junction_face": {
+    "transporte_n_geo": {
+     "max": 4.126951582485567e-10,
+     "p99": 2.3698859933592983e-10,
+     "median": 9.776413639935862e-12
+    },
+    "transporte_p_geo": {
+     "max": 1.9905631710714264e-09,
+     "p99": 7.986968721035117e-10,
+     "median": 4.1730536554541644e-11
+    },
+    "transporte_n_arit": {
+     "max": 3.1302857669923257e-09,
+     "p99": 1.4271480970238157e-09,
+     "median": 3.5142608346214184e-11
+    },
+    "transporte_p_arit": {
+     "max": 2.0665790002215217e-08,
+     "p99": 5.3096981453802374e-09,
+     "median": 1.5081027110752058e-10
+    }
+   },
+   "no_junction_5faces": {
+    "transporte_n_geo": {
+     "max": 2.564908127598704e-10,
+     "p99": 1.3690999002687582e-10,
+     "median": 8.114580173622996e-12
+    },
+    "transporte_p_geo": {
+     "max": 5.221673190162163e-10,
+     "p99": 3.779075814102796e-10,
+     "median": 3.7337472322679905e-11
+    },
+    "transporte_n_arit": {
+     "max": 1.7119893403581454e-09,
+     "p99": 7.437031850944375e-10,
+     "median": 3.038571305616118e-11
+    },
+    "transporte_p_arit": {
+     "max": 3.064947141575577e-09,
+     "p99": 1.9254218509816673e-09,
+     "median": 1.3354736764519437e-10
+    }
+   }
+  },
+  "val": {
+   "all_faces": {
+    "transporte_n_geo": {
+     "max": 4.760899884887158e-10,
+     "p99": 2.8263290755726883e-10,
+     "median": 1.2601842494591162e-11
+    },
+    "transporte_p_geo": {
+     "max": 2.666792389941051e-09,
+     "p99": 1.4842759607842236e-09,
+     "median": 5.872308942094382e-11
+    },
+    "transporte_n_arit": {
+     "max": 3.363392611157533e-09,
+     "p99": 1.8819485890482603e-09,
+     "median": 4.018170388012036e-11
+    },
+    "transporte_p_arit": {
+     "max": 5.689080480562926e-08,
+     "p99": 1.2248149657978849e-08,
+     "median": 2.060632050142431e-10
+    }
+   },
+   "no_junction_face": {
+    "transporte_n_geo": {
+     "max": 4.135150194389189e-10,
+     "p99": 2.644167128717458e-10,
+     "median": 1.0879312348633854e-11
+    },
+    "transporte_p_geo": {
+     "max": 1.122485058020034e-09,
+     "p99": 9.562066410617672e-10,
+     "median": 5.083953190844141e-11
+    },
+    "transporte_n_arit": {
+     "max": 2.944666652136188e-09,
+     "p99": 1.2472992028647758e-09,
+     "median": 3.7274512401935155e-11
+    },
+    "transporte_p_arit": {
+     "max": 8.192821191061242e-09,
+     "p99": 5.892749706787877e-09,
+     "median": 1.9045269833959478e-10
+    }
+   },
+   "no_junction_5faces": {
+    "transporte_n_geo": {
+     "max": 2.2524363125231064e-10,
+     "p99": 1.2453559508263918e-10,
+     "median": 8.25514573495759e-12
+    },
+    "transporte_p_geo": {
+     "max": 4.2832122372809e-10,
+     "p99": 4.041076254687911e-10,
+     "median": 4.606572004197176e-11
+    },
+    "transporte_n_arit": {
+     "max": 1.387883525157944e-09,
+     "p99": 6.748791152499245e-10,
+     "median": 3.087966958755027e-11
+    },
+    "transporte_p_arit": {
+     "max": 2.4858048140626475e-09,
+     "p99": 1.8565871341870414e-09,
+     "median": 1.5755484384756787e-10
+    }
+   }
+  }
+ }
+}
