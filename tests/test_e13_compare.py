@@ -86,7 +86,7 @@ def test_primary_met_when_transport_drops_and_pce_within_ratio(tmp_path):
 
 
 def test_primary_not_met_when_pce_ratio_exceeds_limit(tmp_path):
-    c = _run(tmp_path, e13_transport=0.04, e13_pce=0.0177)["criterion"]
+    c = _run(tmp_path, e13_transport=0.04, e13_pce=0.0177)[0]["criterion"]
     assert c["pce_ratio_E13_all_over_E12_all"] == pytest.approx(1.10625)
     assert not c["primary_met"]
 
