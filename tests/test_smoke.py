@@ -59,4 +59,6 @@ def test_every_module_declares_provenance() -> None:
     for module in MODULES:
         provenance = getattr(importlib.import_module(module), "__provenance__", None)
         assert provenance is not None, f"{module} has no __provenance__"
-        assert provenance["revision"] == REVISION
+        # bound to the proposal (REVISION) or to the experiments revision __implementation__ declares
+        bound = {REVISION, importlib.import_module("Staged_PINN_Solar").__implementation__["revision"]["experiments"]}
+        assert provenance["revision"] in bound, f"{module} is bound to {provenance['revision']}"
