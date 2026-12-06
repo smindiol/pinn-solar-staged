@@ -1,0 +1,60 @@
+{
+  "accelerator": {
+    "architectures": [
+      "sm_75"
+    ],
+    "kind": "cuda"
+  },
+  "clonePaths": [
+    "src/Staged_PINN_Solar",
+    "Staged-PINN-Solar/Notebooks"
+  ],
+  "commit": "9c82fb05be78a1c20609f755b8e81f4f8a9c35fc",
+  "environment": {
+    "install": {
+      "requirements": [
+        "scipy",
+        "optuna",
+        "kagglehub",
+        "h5py"
+      ]
+    }
+  },
+  "jobName": "analysis",
+  "product": "Staged-PINN-Solar",
+  "repo": {
+    "ref": "master",
+    "url": "https://github.com/smindiol/pinn-solar-staged.git"
+  },
+  "run": {
+    "notebook": "Staged-PINN-Solar/Notebooks/analysis.ipynb",
+    "smoke": {
+      "notebook": "Staged-PINN-Solar/Notebooks/analysis.ipynb"
+    }
+  },
+  "runnerTemplate": [
+    {
+      "path": "assets/runner_bootstrap.py",
+      "sha256": "b5767143f394dc80217522422bff6449466682ff5a62c60d7a73f04ac0052070"
+    },
+    {
+      "path": "assets/runner_invoke.py",
+      "sha256": "501cc19be51e4af0f331d30356b9361268b2da690a0798771adf33684f7080e8"
+    }
+  ],
+  "schemaVersion": 1,
+  "service": "kaggle",
+  "unresolvedImports": [
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/Staged-PINN-Solar/Notebooks/analysis.ipynb: sys.path mutation is uncertain",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/Staged-PINN-Solar/Notebooks/analysis.ipynb: non-literal importlib.import_module(...) call is uncertain"
+  ],
+  "unresolvedReads": [
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/Staged-PINN-Solar/Notebooks/analysis.ipynb:93: head.read_text(encoding='utf-8') \u2014 read call on a path that could not be resolved",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/Staged-PINN-Solar/Notebooks/analysis.ipynb:84: git.read_text(encoding='utf-8') \u2014 read call on a path that could not be resolved",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/Staged-PINN-Solar/Notebooks/analysis.ipynb:102: packed.read_text(encoding='utf-8') \u2014 read call on a path that could not be resolved",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/Staged-PINN-Solar/Notebooks/analysis.ipynb:99: loose.read_text(encoding='utf-8') \u2014 read call on a path that could not be resolved",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/src/Staged_PINN_Solar/steps.py:174: cache_path.read_text() \u2014 read call on a path that could not be resolved",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/src/Staged_PINN_Solar/steps.py:312: p.read_text() \u2014 read call on a path that could not be resolved",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/src/Staged_PINN_Solar/steps.py:88: path.read_text() \u2014 read call on a path that could not be resolved"
+  ]
+}

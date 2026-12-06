@@ -1,0 +1,53 @@
+{
+  "accelerator": {
+    "architectures": [
+      "sm_75"
+    ],
+    "kind": "cuda"
+  },
+  "clonePaths": [
+    "src/Staged_PINN_Solar",
+    "handoff-e6"
+  ],
+  "commit": "37fa99dc6ddc030a9634454ce389a4fca0edc5f5",
+  "environment": {
+    "install": {
+      "requirements": [
+        "scipy",
+        "kagglehub",
+        "h5py"
+      ]
+    }
+  },
+  "jobName": "e9short",
+  "product": "Staged-PINN-Solar",
+  "repo": {
+    "ref": "feat/network-m",
+    "url": "https://github.com/smindiol/pinn-solar-staged.git"
+  },
+  "run": {
+    "function": "run_smoke",
+    "kwargs": {},
+    "module": "Staged_PINN_Solar.m6_short_timing",
+    "smoke": {
+      "function": "run_smoke",
+      "kwargs": {},
+      "module": "Staged_PINN_Solar.m6_short_timing"
+    }
+  },
+  "runnerTemplate": [
+    {
+      "path": "assets/runner_bootstrap.py",
+      "sha256": "b5767143f394dc80217522422bff6449466682ff5a62c60d7a73f04ac0052070"
+    },
+    {
+      "path": "assets/runner_invoke.py",
+      "sha256": "501cc19be51e4af0f331d30356b9361268b2da690a0798771adf33684f7080e8"
+    }
+  ],
+  "schemaVersion": 1,
+  "service": "kaggle",
+  "unresolvedReads": [
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/src/Staged_PINN_Solar/m6_short_timing.py:122: (out / a / 'timing.json').read_text() \u2014 read call on a path that could not be resolved"
+  ]
+}

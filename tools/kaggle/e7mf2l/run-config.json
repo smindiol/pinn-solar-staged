@@ -1,0 +1,55 @@
+{
+  "accelerator": {
+    "architectures": [
+      "sm_75"
+    ],
+    "kind": "cuda"
+  },
+  "clonePaths": [
+    "src/Staged_PINN_Solar",
+    "handoff-e6"
+  ],
+  "commit": "d2af32324782c2fb6c37362089cb9f2e81748248",
+  "environment": {
+    "install": {
+      "requirements": [
+        "scipy",
+        "optuna",
+        "kagglehub",
+        "h5py",
+        "matplotlib"
+      ]
+    }
+  },
+  "jobName": "e7mf2l",
+  "product": "Staged-PINN-Solar",
+  "repo": {
+    "ref": "feat/network-m",
+    "url": "https://github.com/smindiol/pinn-solar-staged.git"
+  },
+  "run": {
+    "function": "run_final_seed",
+    "kwargs": {
+      "phase": "lbfgs",
+      "seed": 2
+    },
+    "module": "Staged_PINN_Solar.scratch_m"
+  },
+  "runnerTemplate": [
+    {
+      "path": "assets/runner_bootstrap.py",
+      "sha256": "b5767143f394dc80217522422bff6449466682ff5a62c60d7a73f04ac0052070"
+    },
+    {
+      "path": "assets/runner_invoke.py",
+      "sha256": "501cc19be51e4af0f331d30356b9361268b2da690a0798771adf33684f7080e8"
+    }
+  ],
+  "schemaVersion": 1,
+  "service": "kaggle",
+  "unresolvedReads": [
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/src/Staged_PINN_Solar/scratch_m.py:223: p.read_text() \u2014 read call on a path that could not be resolved",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/src/Staged_PINN_Solar/scratch_m.py:394: (out / f'smoke-w{w}.json').read_text() \u2014 read call on a path that could not be resolved",
+    "/home/perelman/Documentos/TDG-v2/implementations/pinn-solar-staged/src/Staged_PINN_Solar/scratch_m.py:237: p.read_text() \u2014 read call on a path that could not be resolved"
+  ]
+}
