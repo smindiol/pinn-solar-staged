@@ -1,4 +1,4 @@
-"""eval_e15 (experiments v31, E15): run checks and the verdict, on synthetic runs and evaluation files."""
+"""eval_e15 (experiments v32, E15): run checks and the verdict, on synthetic runs and evaluation files."""
 
 from __future__ import annotations
 

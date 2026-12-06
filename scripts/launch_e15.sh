@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E15 (experiments v31): train one arm and seed with the r20 physics (train_r19) on the workstation.
+# E15 (experiments v32): train one arm and seed with the r20 physics (train_r19) on the workstation.
 #
 #   launch_e15.sh <all|control> <seed>
 #
@@ -13,11 +13,8 @@
 set -euo pipefail
 ARM=${1:?arm (all|control)}
 SEED=${2:?seed}
-E15_BASE=/media/labdatos/DATOS/TDG/E15_fisica_r20
-E15_RUNS=${E15_RUNS:-$E15_BASE}
-EPOCHS=${EPOCHS:-500}
-CODE=$E15_BASE/code
-case "$E15_RUNS" in "$E15_BASE"|"$E15_BASE"/ensayo) ;; *) echo "E15_RUNS must be $E15_BASE or its ensayo/" >&2; exit 2;; esac
+if [ -n "${CODE:-}" ]; then echo "CODE is retired: E15 runs from the fixed code copy" >&2; exit 2; fi
+source "$(dirname "$0")/e15_env.sh"
 OUT=$E15_RUNS/$ARM/seed_$SEED
 LOG=$E15_RUNS/logs/${ARM}_seed_$SEED.log
 mkdir -p "$E15_RUNS/logs"

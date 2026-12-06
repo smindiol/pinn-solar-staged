@@ -1,4 +1,4 @@
-"""E15 measures and verdict (experiments v31, E15): one test per invariant in e15.__provenance__."""
+"""E15 measures and verdict (experiments v32, E15): one test per invariant in e15.__provenance__."""
 
 from __future__ import annotations
 
@@ -100,7 +100,7 @@ def test_summary_counts_devices_within_one_percent():
 
 
 def test_data_scales_are_the_declared_constants():
-    # the five s_c of the parameters table of experiments v31, E15, and train_r19 trains with exactly these
+    # the five s_c of the parameters table of experiments v32, E15, and train_r19 trains with exactly these
     from Staged_PINN_Solar import train_r19
 
     assert e15.DATA_SCALES == {"phi": 0.00865213119493999, "phi_n": 0.014670124485981616,
@@ -108,7 +108,9 @@ def test_data_scales_are_the_declared_constants():
                                "Jp": 0.0016811414010394349}
     assert tuple(e15.DATA_SCALES) == train_r19.CHANNELS
     assert train_r19.DATA_SCALES is e15.DATA_SCALES
-    assert not hasattr(train_r19, "scales_from")
+    # the flag that read the scales from another run is gone: argparse refuses it
+    with pytest.raises(SystemExit):
+        train_r19.main(["--arm", "all", "--seed", "1", "--experiment", "T", "--out", "x", "--scales-from", "h.json"])
 
 
 def _history(physics_weight, rows):
@@ -215,3 +217,14 @@ def test_criterion_pending_until_every_criterion_run_exists():
         result = {"devices": 374, "seeds": [2, 3], "stability": {}, "per_seed": {}, "seed_mean_sd": {"all": None},
                   "sign": {}, "criterion": c}
         assert e15.report(result).rstrip().splitlines()[-1].startswith(f"Criterion {c['status']}")
+
+
+def test_evaluation_holds_every_key_the_verdict_reads():
+    from Staged_PINN_Solar import physics_r19
+
+    # the residual keys are evaluation.evaluate_set's p95dev_<term> for the physics terms of physics_r19
+    assert set(e15.RESIDUAL_KEYS.values()) <= {f"p95dev_{t}" for t in physics_r19.PHYSICS_TERMS}
+    full = {k: np.zeros(3) for k in e15.REQUIRED_DEVICE_KEYS}
+    assert e15.missing_device_keys(full) == []
+    del full["p95dev_transporte_p"]
+    assert e15.missing_device_keys(full) == ["p95dev_transporte_p"]

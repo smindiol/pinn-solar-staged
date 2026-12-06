@@ -1,4 +1,4 @@
-"""E15 evaluation and verdict (experiments v31, E15): `last` of every training on the 374 validation devices.
+"""E15 evaluation and verdict (experiments v32, E15): `last` of every training on the 374 validation devices.
 
   evaluate  one training: refuses a run whose history.json is not E15's arm and seed at the declared epochs or whose
             training did not finish; then, on the 195 val + 179 panel devices as ONE set, the full curve read
@@ -26,7 +26,7 @@ import numpy as np
 from . import e15
 
 __provenance__ = {
-    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v31.md",
+    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v32.md",
     "sections": ["E15"],
     "experiments": ["E15"],
     "invariants": [
@@ -78,10 +78,10 @@ def evaluate(run: Path, arm: str, seed: int, out: Path, epochs: int = e15.EPOCHS
     cfg = check_run(run, arm, seed, epochs)
     out.mkdir(parents=True, exist_ok=True)
     name = f"{arm}_seed{seed}"
-    state = torch.load(Path(run) / "last.pt", map_location="cpu", weights_only=False)
+    state = torch.load(Path(run) / "last.pt", map_location="cpu", weights_only=True)
     if int(state["epoch"]) != epochs:
         raise SystemExit(f"{run}/last.pt: epoch {state['epoch']}, E15 reads `last` at epoch {epochs}")
-    meta = {"protocol": "experiments v31, E15", "arm": arm, "seed": seed, "checkpoint": "last",
+    meta = {"protocol": "experiments v32, E15", "arm": arm, "seed": seed, "checkpoint": "last",
             "epoch": int(state["epoch"]), "run": str(run), "commit_config": {k: cfg[k] for k in ("proposal", "lr")}}
     if not e15.params_finite(state["model"]):
         meta["finite"] = False
@@ -100,6 +100,9 @@ def evaluate(run: Path, arm: str, seed: int, out: Path, epochs: int = e15.EPOCHS
         d.update(window_fom(model, data, st))
         parts.append((d, curves(model, data, st)))
     devd = {k: np.concatenate([p[0][k] for p in parts]) for k in parts[0][0]}
+    missing = e15.missing_device_keys(devd)
+    if missing:
+        raise SystemExit(f"{name}: the evaluation lacks {missing}, which the E15 verdict reads")
     cur = {c: _pad_cat([p[1][c] for p in parts]) for c in CURVES}
     uids = [str(u) for data in cohorts for u in data.uids]
     volts = _fit(_pad_cat([data.volts for data in cohorts]), cur["T"].shape[1])
@@ -131,7 +134,7 @@ def load_trainings(runs: Path, seeds, epochs: int = e15.EPOCHS) -> dict:
                 continue
             check_run(folder, arm, seed, epochs)
             history = json.loads((folder / "history.json").read_text())
-            state = torch.load(folder / "last.pt", map_location="cpu", weights_only=False)
+            state = torch.load(folder / "last.pt", map_location="cpu", weights_only=True)
             out[(arm, seed)] = {"stability": e15.stability(history), "finite": e15.params_finite(state["model"])}
     return out
 
@@ -162,7 +165,7 @@ def verdict(runs: Path, eval_dir: Path, out: Path, seeds=e15.CRITERION_SEEDS, ep
     for arm in e15.ARMS:
         have = [rows[(arm, s)] for s in seeds if (arm, s) in rows]
         group[arm] = {m: e15.mean_sd([r[m] for r in have]) for m in e15.ROW} if len(have) == len(seeds) else None
-    result = {"protocol": "experiments v31, E15", "devices": e15.DEVICES, "seeds": list(seeds), "epochs": epochs,
+    result = {"protocol": "experiments v32, E15", "devices": e15.DEVICES, "seeds": list(seeds), "epochs": epochs,
               "stability": {f"{a}_seed{s}": t for (a, s), t in sorted(trainings.items())},
               "per_seed": {f"{a}_seed{s}": r for (a, s), r in sorted(rows.items())},
               "seed_mean_sd": group,

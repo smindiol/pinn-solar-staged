@@ -1,7 +1,8 @@
-"""E15 measures and verdict (experiments v31, E15): r20 physics against control on seeds 2 and 3.
+"""E15 measures and verdict (experiments v32, E15): r20 physics against control on seeds 2 and 3.
 
 Pure functions over the arrays `eval_e15` writes and the history.json `train_r19` writes; nothing here touches a
-network or a file. Curves are arrays [D, K]; the stored voltages of device i are the first count[i] entries of its
+network or a file. It also holds the one training input E15 declares, the five data scales `DATA_SCALES` of the
+parameters table, which `train_r19` imports so the trainings and this revision read the same constants. Curves are arrays [D, K]; the stored voltages of device i are the first count[i] entries of its
 row, the rest is padding. T is the terminal current over J_gen (T > 0 below Voc, as dPV stores it).
 
   bands        low (stored voltages 0 <= V <= 0.15 V), window (the nine MPP-window indices) and voc (the two stored
@@ -27,7 +28,7 @@ from collections.abc import Mapping, Sequence
 import numpy as np
 
 __provenance__ = {
-    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v31.md",
+    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v32.md",
     "sections": ["E15"],
     "experiments": ["E15"],
     "invariants": [
@@ -44,6 +45,7 @@ __provenance__ = {
         "nonfinite_term_or_parameter_is_unstable",
         "criterion_needs_stability_and_the_paired_pce_test",
         "criterion_pending_until_every_criterion_run_exists",
+        "evaluation_holds_every_key_the_verdict_reads",
     ],
 }
 
@@ -58,13 +60,15 @@ LOW_BAND_V = 0.15
 BANDS = ("low", "window", "voc")
 CROSSINGS = ("premature", "absent", "multiple")
 DATA_CHANNELS = ("phi", "phi_n", "phi_p", "Jn", "Jp")
-# The five fixed data scales s_c of Eq. 49, declared in the parameters table of experiments v31, E15.
+# The five fixed data scales s_c of Eq. 49, declared in the parameters table of experiments v32, E15.
 DATA_SCALES = {"phi": 0.00865213119493999, "phi_n": 0.014670124485981616, "phi_p": 0.009359910209395628,
                "Jn": 0.0016446567037440676, "Jp": 0.0016811414010394349}
-# The protocol's paired-comparison table: per-device quantities compared on their seed averages.
-PAIRED_KEYS = {"pce_full_error_pp": None, "pce_window_error_pp": None,
-               "p95_poisson": "p95dev_poisson", "p95_continuity": "p95dev_continuidad_n",
-               "p95_transport_n": "p95dev_transporte_n", "p95_transport_p": "p95dev_transporte_p"}
+RESIDUAL_KEYS = {"p95_poisson": "p95dev_poisson", "p95_continuity": "p95dev_continuidad_n",
+                 "p95_transport_n": "p95dev_transporte_n", "p95_transport_p": "p95dev_transporte_p"}
+# Every per-device array the verdict reads from an evaluation; eval_e15 refuses to write one that lacks any of them.
+REQUIRED_DEVICE_KEYS = ("pred_pce_pp", "true_pce_pp", "pce_w_pred_pp", "pce_w_true_pp",
+                        *(f"{s}_{k}" for s in ("pred", "true") for k in ("jsc_mAcm2", "voc_mV", "ff_pct", "vmp_mV")),
+                        *RESIDUAL_KEYS.values())
 ROW = ("pce_MAE_pp", "pce_rel_mean_pct", "within_1pct", "pce_w_MAE_pp", "jsc_MAE_mAcm2", "voc_MAE_mV", "ff_MAE_pp",
        "vmp_MAE_mV")
 
@@ -172,13 +176,18 @@ def window_abs_error(dev: Mapping) -> np.ndarray:
     return np.abs(np.asarray(dev["pce_w_pred_pp"], dtype=float) - np.asarray(dev["pce_w_true_pp"], dtype=float))
 
 
-def paired_quantity(dev: Mapping, name: str) -> np.ndarray:
-    """One per-device quantity of the paired-comparison table."""
-    if name == "pce_full_error_pp":
-        return pce_abs_error(dev)
-    if name == "pce_window_error_pp":
-        return window_abs_error(dev)
-    return np.asarray(dev[PAIRED_KEYS[name]], dtype=float)
+def _stored(key):
+    return lambda dev: np.asarray(dev[key], dtype=float)
+
+
+# The protocol's paired-comparison table: each per-device quantity, compared on its seed averages.
+PAIRED = {"pce_full_error_pp": pce_abs_error, "pce_window_error_pp": window_abs_error,
+          **{name: _stored(key) for name, key in RESIDUAL_KEYS.items()}}
+
+
+def missing_device_keys(dev: Mapping) -> list:
+    """The per-device arrays the verdict reads that an evaluation does not hold."""
+    return [k for k in REQUIRED_DEVICE_KEYS if k not in dev]
 
 
 def summary(dev: Mapping) -> dict:
@@ -276,9 +285,8 @@ def criterion(trainings: Mapping, evals: Mapping, seeds: Sequence[int] = CRITERI
     if lacking:
         out.update(status="not met" if not stability_ok else "pending", missing_evaluations=lacking)
         return out
-    avg = {a: {q: seed_average([paired_quantity(evals[(a, s)], q) for s in seeds]) for q in PAIRED_KEYS}
-           for a in ARMS}
-    tests = {q: paired(avg["all"][q], avg["control"][q]) for q in PAIRED_KEYS}
+    avg = {a: {q: seed_average([f(evals[(a, s)]) for s in seeds]) for q, f in PAIRED.items()} for a in ARMS}
+    tests = {q: paired(avg["all"][q], avg["control"][q]) for q in PAIRED}
     full = tests["pce_full_error_pp"]
     ratio = float(avg["all"]["pce_window_error_pp"].mean() / avg["control"]["pce_window_error_pp"].mean())
     wilcoxon_ok = full["p"] < ALPHA and full["median_diff"] < 0
@@ -299,7 +307,7 @@ def _fmt(x, nd=4):
 
 def report(result: Mapping) -> str:
     """The four report tables of E15 and the verdict line, as Markdown."""
-    L = [f"# E15 (experiments v31): r20 physics vs control, {result['devices']} validation devices, last", "",
+    L = [f"# E15 (experiments v32): r20 physics vs control, {result['devices']} validation devices, last", "",
          "| Training | Parameters of last finite | Largest ratio over epoch 1 | Term and epoch | "
          "Epochs above the limit |", "| --- | --- | --- | --- | --- |"]
     for key, t in result["stability"].items():
