@@ -10,7 +10,7 @@ network, `d/dx = (1/L) d/ds`), in deltapv's dimensionless units, with densities 
 
 with tau_P = tau_C = tau_K = 1e-2. The transport residual carries no face width and no density divisor: r18's
 Eq. 48 divided it by mu c (detached) and multiplied it by the face width, which weighted a minority carrier's error
-by exp(2 Delta) and drove the explosions of E12-E14. Here the densities keep their gradient.
+by exp(2 Delta). Here the densities keep their gradient.
 
 The loss (Eq. 49) is the mean of squares over the admitted points of each residual, and
 L = 10 L_d + L_P + L_C + L_Kn + L_Kp; the hole continuity term is computed for the record only.

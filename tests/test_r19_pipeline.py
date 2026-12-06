@@ -405,5 +405,5 @@ def test_schedule_is_one_epoch_warmup_then_cosine_to_floor():
 def test_out_directory_is_never_overwritten(tmp_path):
     (tmp_path / "run").mkdir()
     with pytest.raises(FileExistsError):
-        train_r19.main(["--arm", "all", "--seed", "1", "--scales-from", "x.json", "--experiment", "T",
+        train_r19.main(["--arm", "all", "--seed", "1", "--experiment", "T",
                         "--out", str(tmp_path / "run")])

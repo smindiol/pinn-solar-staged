@@ -1,4 +1,4 @@
-"""Invariants of pce.py (dPV calcPmax and the J-V summary behind the PCE measures of E14)."""
+"""Invariants of pce.py (dPV calcPmax and the J-V summary behind the PCE measures of E15, experiments v31)."""
 
 from __future__ import annotations
 

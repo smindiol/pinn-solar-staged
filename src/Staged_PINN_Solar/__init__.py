@@ -7,7 +7,7 @@ test under tests/.
 
 __all__ = ["scaling", "dpv_device", "dpv_discrete", "pce",
            "dpv_set", "state_network", "state_decoder", "sampling", "physics_r19", "evaluation", "train_r19",
-           "e14"]
+           "e15", "eval_e15"]
 
 __implementation__ = {
     # The managed revision this declaration is bound to -- a filename under
@@ -17,7 +17,7 @@ __implementation__ = {
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
     "revision": {
         "proposal": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
-        "experiments": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v28.md",
+        "experiments": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v31.md",
     },
 
     # What kind of prediction the protocol assumes, over which unit,
@@ -182,8 +182,8 @@ __levels__: list = ["full"]
 #             "placement": "local",
 #         },
 #     }
-# E1-E7's Kaggle steps were removed with their modules (2026-12-05). The flow of the next experiment (E15, trained
-# with train_r19 on the workstation) is declared here when its protocol is deliberated.
+# E15 (experiments v31) runs on the workstation through scripts/launch_e15.sh and scripts/eval_e15.sh, launched by
+# the operator with gpu_launch.sh; it declares no step for the forge to walk.
 __steps__: dict = {}
 
 # A target-chosen name mapped to the record it addresses -- a leveled

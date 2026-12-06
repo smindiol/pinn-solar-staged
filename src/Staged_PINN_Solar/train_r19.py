@@ -2,7 +2,7 @@
 
 Per step: BATCH = 64 train MPP-window states (reshuffled every epoch with the seed's CPU generator);
   data     the five decoded outputs against the stored state on the 500 nodes / 499 faces, mean((e / s_c)^2) per
-           channel with the fixed per-channel scales s_c read from --scales-from;
+           channel with the fixed per-channel scales s_c declared in experiments v31 (`e15.DATA_SCALES`);
   physics  the Eq. 48 residuals at the 200 points of `sampling.draw` (seed's device generator), masked mean of
            squares (`physics_r19`);
   loss     Eq. 49: 10 sum(data) + w (L_P + L_C + L_Kn + L_Kp), w = 1 for arm 'all' and 0 for arm 'control' (which
@@ -27,6 +27,7 @@ from pathlib import Path
 import torch
 
 from . import dpv_device
+from .e15 import DATA_SCALES
 from . import physics_r19 as P19
 from .dpv_set import DeviceSet, fixed_root, load_devices, load_panel, split_refs
 from .evaluation import CHANNELS, validate
@@ -115,7 +116,6 @@ def main(argv=None):
     ap.add_argument("--epochs", type=int, default=500)
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--lr", type=float, default=1e-4)
-    ap.add_argument("--scales-from", required=True, help="history.json whose fixed data scales are reused")
     ap.add_argument("--validate", choices=("val195", "val374"), default="val195")
     ap.add_argument("--experiment", required=True, help="experiment id recorded in history.json")
     ap.add_argument("--out", required=True)
@@ -133,7 +133,7 @@ def main(argv=None):
     model = StateNetwork(train.x.shape[1]).to(dev)
     gen_cpu = torch.Generator().manual_seed(args.seed)
     gen = torch.Generator(device=dev).manual_seed(args.seed)
-    scales = json.loads(Path(args.scales_from).read_text())["config"]["data_scales"]
+    scales = dict(DATA_SCALES)
     params = model.trained_parameters()
     for name, p in model.named_parameters():
         p.requires_grad_(not name.startswith("baseline.voc_net."))
@@ -148,7 +148,7 @@ def main(argv=None):
     history = {"config": {"experiment": args.experiment, "proposal": __provenance__["revision"],
                           "physics_terms_with_gradient": list(P19.GRADIENT_TERMS), "logged_only": ["continuidad_p"],
                           "arm": args.arm, "seed": args.seed, "init": "random, no checkpoint",
-                          "scales_from": args.scales_from, "data_scales": scales, "batch": BATCH, "lr": args.lr,
+                          "data_scales": scales, "batch": BATCH, "lr": args.lr,
                           "schedule": f"warm-up 1 epoch, cosine to {LR_FLOOR} x lr", "epochs": args.epochs,
                           "data_weight": P19.DATA_WEIGHT, "physics_weight": weight,
                           "tau": {"poisson": P19.TAU_P, "continuity": P19.TAU_C, "transport": P19.TAU_K},

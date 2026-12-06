@@ -4,7 +4,7 @@
   (phi in kT^2, currents in (mA/cm^2)^2), the Eq. 48 residuals with tau = 1 on every admitted node and face of the
   window states (median, p95, RMSE), and the full-curve PCE error (predicted T J_gen at every stored voltage against
   the stored mean of J_n + J_p, through dPV's J-V summary).
-* `evaluate_set`, `window_fom`, `curves`: the per-device measures of the E14 evaluation (full curve, MPP window and the
+* `evaluate_set`, `window_fom`, `curves`: the per-device measures of the E15 evaluation (full curve, MPP window and the
   per-voltage T, G and R integrals).
 
 Residuals are reported as the r19 Eq. 48 forms without tau: Poisson over q*, continuity over G_max, transport as the

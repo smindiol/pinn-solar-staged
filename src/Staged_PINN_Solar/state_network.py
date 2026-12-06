@@ -1,4 +1,4 @@
-"""The device-state network of E11-E15: raw outputs (q_phi, q_n, q_p, u) at a point s of a device at a voltage.
+"""The device-state network of E15: raw outputs (q_phi, q_n, q_p, u) at a point s of a device at a voltage.
 
 Three float32 tanh MLPs (4 hidden layers of 384) share the same inputs, built from the device inputs x (train min-max
 parameters and material one-hot, mapped to [-1, 1]), s and V / v_max (mapped to [-1, 1]) and the junction features
@@ -9,9 +9,8 @@ s - s_j, |s - s_j| (mapped to [-1, 1]) and tanh((s - s_j) / TAU):
 
 The decoder (`state_decoder`) turns them into phi, phi_n, phi_p, J_n, J_p (r19 Eqs. 34, 44, 45).
 
-The construction order, the parameter names and the unused `baseline.voc_net` head reproduce the lab network that
-trained E11-E14 exactly, so the same seed gives the same initial weights (a new arm stays paired with an existing
-control run of the same seed) and every E11-E14 checkpoint loads with strict=True.
+The construction order is fixed, so the same seed gives the same initial weights in both arms of E15; the unused
+`baseline.voc_net` head is built (and frozen by train_r19) only to keep that order.
 """
 
 from __future__ import annotations

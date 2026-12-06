@@ -1,5 +1,5 @@
 """J-V sweep and conversion efficiency: dPV's `spline.calcPmax` and the per-curve summary (Voc, Jsc, Vmp, FF, PCE)
-behind the full-curve PCE measures of E14 (experiments v28).
+behind the full-curve PCE measures of E15 (experiments v31).
 
 `calcPmax` is reimplemented as in the previous TDG implementation (a piecewise quadratic through (V_j, V_j J_j)
 with continuous slope and a = 0 on the first piece); the standard-spectrum power of the denominator is the
@@ -12,9 +12,9 @@ import numpy as np
 
 
 __provenance__ = {
-    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v28.md",
-    "sections": ["E14"],
-    "experiments": ["E14"],
+    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v31.md",
+    "sections": ["E15"],
+    "experiments": ["E15"],
     "invariants": [
         "calcpmax_exact_on_quadratic_power",
         "sweep_is_cut_where_dpv_stops",

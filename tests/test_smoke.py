@@ -22,6 +22,8 @@ MODULES = [
     "Staged_PINN_Solar.physics_r19",
     "Staged_PINN_Solar.evaluation",
     "Staged_PINN_Solar.train_r19",
+    "Staged_PINN_Solar.e15",
+    "Staged_PINN_Solar.eval_e15",
 ]
 REVISION = "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md"
 
