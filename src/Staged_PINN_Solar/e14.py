@@ -2,10 +2,10 @@
 
 The network is trained only on the nine MPP-window states (E12 loss for `all`, E11 control for `control`); E14 changes
 nothing in training. After training, the terminal current T is predicted at every stored voltage of each validation
-device (lab/VMP23_estructura/eval_e14.py) and these pure functions turn the per-voltage arrays into the protocol's
+device (`evaluation.curves`, `evaluation.evaluate_set`) and these pure functions turn the per-voltage arrays into the protocol's
 measures. Curves are arrays [D, K]; the stored voltages of device i are the first count[i] entries of its row, the rest
 is padding. T is normalised by the generation current (T > 0 below Voc, as dPV stores it) and is the quadrature of
-v6.t_phys, T = IG - IR with IG = sum ave_dx G / Jgen and IR = sum ave_dx R / Jgen.
+`state_decoder.terminal_current`, T = IG - IR with IG = sum ave_dx G / Jgen and IR = sum ave_dx R / Jgen.
 
   bands          low (stored voltages 0 <= V <= 0.15 V), window (the nine MPP-window indices) and voc (the two stored
                  voltages that bracket the reference crossing: k_ref - 1 and k_ref, k_ref the first index with
