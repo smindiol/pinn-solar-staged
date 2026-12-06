@@ -15,16 +15,15 @@ from __future__ import annotations
 import importlib
 
 MODULES = [
-    "Staged_PINN_Solar.data",
-    "Staged_PINN_Solar.scaling",
-    "Staged_PINN_Solar.ansatz",
-    "Staged_PINN_Solar.carriers",
-    "Staged_PINN_Solar.residuals",
-    "Staged_PINN_Solar.loss",
-    "Staged_PINN_Solar.weights",
-    "Staged_PINN_Solar.optimizers",
+    "Staged_PINN_Solar.dpv_set",
+    "Staged_PINN_Solar.state_network",
+    "Staged_PINN_Solar.state_decoder",
+    "Staged_PINN_Solar.sampling",
+    "Staged_PINN_Solar.physics_r19",
+    "Staged_PINN_Solar.evaluation",
+    "Staged_PINN_Solar.train_r19",
 ]
-REVISION = "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r04.md"
+REVISION = "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md"
 
 
 def _unanswered(value: str) -> bool:

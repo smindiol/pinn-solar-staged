@@ -5,9 +5,9 @@ Each module declares the sections and equations it implements in
 test under tests/.
 """
 
-__all__ = ["data", "scaling", "ansatz", "carriers", "residuals", "loss", "weights", "optimizers",
-           "config", "units", "stats", "pce", "diagnostics", "network", "training", "steps", "physics_r19", "dpv_set", "state_network", "state_decoder", "sampling",
-           "evaluation", "train_r19"]
+__all__ = ["scaling", "carriers", "residuals", "ansatz", "data", "data_m", "dpv_discrete", "pce",
+           "dpv_set", "state_network", "state_decoder", "sampling", "physics_r19", "evaluation", "train_r19",
+           "e14"]
 
 __implementation__ = {
     # The managed revision this declaration is bound to -- a filename under
@@ -29,9 +29,11 @@ __implementation__ = {
     #         "direction": "higher",
     #     }
     "premises": {
-        "prediction": "PCE of a thin-film solar cell from the PINN profile (phi, phi_n, phi_p), validated per device",
-        "statisticalUnit": "device (dPV E1A+E1B, 4096 devices, device-level 80/10/10 split)",
-        "metric": "relative PCE error (%) on validation devices",
+        "prediction": "terminal current over every stored voltage and PCE per device, from the decoded state "
+                      "(phi, phi_n, phi_p, J_n, J_p) of the r19 state network",
+        "statisticalUnit": "device (frozen base_fixed split 1566 / 195 / 196; validation = 195 val + 179 panel as one "
+                           "set of 374; the 196 test devices are never read in development)",
+        "metric": "absolute PCE error (pp) on the full J-V curve",
         "direction": "lower",
     },
 }
@@ -180,50 +182,9 @@ __levels__: list = ["full"]
 #             "placement": "local",
 #         },
 #     }
-__steps__: dict = {
-    # Every step runs remotely on Kaggle (operator, 2026-11-10: "cambia todo a la nube, usa todas las cuentas ...").
-    # Training steps are decomposable into independent UNITS (one (experiment, arm, arch, seed) run each,
-    # `units.enumerate_units`): the function accepts a list of unit ids (or FORGE_RUN_UNITS), writes one result
-    # file per unit under its own Results/<step>/ root, and resumes by skipping complete ones. No training step
-    # reads another's output: each measures sigma_i^2 and the ansatz bounds itself from the training split.
-    # `analysis` is remote too but naturally runs after the others: it reads their Results roots.
-    "pce_check": {
-        "module": "Staged_PINN_Solar.steps", "function": "run_pce_check", "reads": [],
-        "produces": ["Results/pce_check", "Notebooks/pce_check.ipynb"],
-        "placement": "remote", "job": "pce_check", "service": "kaggle",
-    },
-    "reference": {
-        "module": "Staged_PINN_Solar.steps", "function": "run_reference", "reads": [],
-        "produces": ["Results/reference", "Notebooks/reference.ipynb"],
-        "placement": "remote", "job": "reference", "service": "kaggle",
-    },
-    "e1": {
-        "module": "Staged_PINN_Solar.steps", "function": "run_e1", "reads": [],
-        "produces": ["Results/e1", "Notebooks/e1.ipynb"],
-        "placement": "remote", "job": "e1", "service": "kaggle",
-    },
-    "e2": {
-        "module": "Staged_PINN_Solar.steps", "function": "run_e2", "reads": [],
-        "produces": ["Results/e2", "Notebooks/e2.ipynb"],
-        "placement": "remote", "job": "e2", "service": "kaggle",
-    },
-    "e5": {
-        "module": "Staged_PINN_Solar.steps", "function": "run_e5", "reads": [],
-        "produces": ["Results/e5", "Notebooks/e5.ipynb"],
-        "placement": "remote", "job": "e5", "service": "kaggle",
-    },
-    "e4": {
-        "module": "Staged_PINN_Solar.steps", "function": "run_e4", "reads": [],
-        "produces": ["Results/e4", "Notebooks/e4.ipynb"],
-        "placement": "remote", "job": "e4", "service": "kaggle",
-    },
-    "analysis": {
-        "module": "Staged_PINN_Solar.steps", "function": "run_analysis",
-        "reads": ["Results/e1", "Results/e2", "Results/e4", "Results/e5"],
-        "produces": ["Results/analysis", "Notebooks/analysis.ipynb"],
-        "placement": "remote", "job": "analysis", "service": "kaggle",
-    },
-}
+# E1-E7's Kaggle steps were removed with their modules (2026-12-05). The flow of the next experiment (E15, trained
+# with train_r19 on the workstation) is declared here when its protocol is deliberated.
+__steps__: dict = {}
 
 # A target-chosen name mapped to the record it addresses -- a leveled
 # `@record:level <name>` witness in AGREED.md's position section reaches

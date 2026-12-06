@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from Staged_PINN_Solar import data, data_m, loss, pce
+from Staged_PINN_Solar import data, data_m, pce
 from Staged_PINN_Solar.scaling import Scales
 
 needs_base_b = pytest.mark.skipif(not (data_m.local_root() / data_m.SPLIT_FILE).exists(),
@@ -61,8 +61,7 @@ def test_base_m_split_counts_are_1621_203_200(rows) -> None:
 def test_base_m_device_unifies_the_coordinate_of_every_origin(rows, refs, origin, material) -> None:
     """S3: x_hat = x / x[-1] in [0, 1]; delta = L_D(C0) / (L_n + L_p) whether x_cm was stored in Debye units (E1A,
     E1B) or in cm (dpvB2, dpvB1_cancelled); G, potentials and stored currents on the same dimensionless convention:
-    the dPV reference closes Poisson and the contacts at round-off, continuity well below the floor, and the stored
-    currents reproduce the stored efficiency with P_in = 899.9167906 W/m^2."""
+    the stored currents reproduce the stored efficiency with P_in = 899.9167906 W/m^2."""
     import h5py
 
     uid, row = _first(rows, origin, material)
@@ -74,11 +73,6 @@ def test_base_m_device_unifies_the_coordinate_of_every_origin(rows, refs, origin
         x = f[refs[uid].key]["x_cm"][()]
     stored_cm = x * S.L_D if origin in data_m.DEBYE_ORIGINS else x
     assert np.allclose(dev.x_debye * S.L_D, stored_cm, rtol=1e-9, atol=0.0)
-    st = loss.ReferenceStatistics()
-    st.add(loss.reference_terms(dev, S))
-    rho = st.rho()
-    assert rho["poisson"] < 1e-15 and rho["bcn"] < 1e-15 and rho["bcp"] < 1e-15
-    assert rho["n"] < 1e-4 and rho["p"] < 1e-4
     s = pce.jv_summary(np.asarray(dev.V), pce.terminal_current_stored(dev, S), dev.p_in_std)
     assert dev.p_in_std == data_m.P_IN_STD
     assert s["pce"] == pytest.approx(dev.pce, rel=1e-6)
