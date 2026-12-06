@@ -22,6 +22,8 @@ from collections.abc import Mapping
 
 import torch
 
+from . import dpv_discrete as dd
+
 __provenance__ = {
     "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
     "sections": ["11"],
@@ -35,6 +37,7 @@ __provenance__ = {
         "admitted_points_exclude_contact_and_junction",
         "masked_mean_square_ignores_excluded_points",
         "loss_weights_are_ten_and_one",
+        "residuals_differentiate_the_fields_in_x",
     ],
 }
 
@@ -93,3 +96,33 @@ def total_loss(data_terms: Mapping, physics_terms: Mapping, physics_weight: floa
     if physics_weight:
         loss = loss + physics_weight * sum(physics_terms[k] for k in GRADIENT_TERMS)
     return loss
+
+
+def residuals(at, s_n, s_f, L, m, G, ndop, gmax, jgen, taus=(TAU_P, TAU_C, TAU_K), create_graph=True):
+    """Every residual of Eq. 48 by automatic differentiation of the fields.
+
+    at(s) -> (phi, phi_n, phi_p, J_n, J_p) at points s [M, S] (float64, requiring grad); s_n are node positions, s_f
+    face positions, both in units of the device length L [M, 1], so d/dx = (1 / L) d/ds. m holds the material
+    constants [M, 1] (dpv_discrete names), G and ndop the generation and doping at s_n, gmax [M, 1] the device's
+    max G and jgen [M, 1] its J_gen. Densities and R come from dpv_discrete. With create_graph=False the residuals
+    carry no graph beyond phi'' (evaluation). taus=(1, 1, 1) gives the unscaled residuals.
+    """
+    for a in ("eps", "mn", "mp"):
+        if getattr(m, a).shape[-1] != 1:
+            raise ValueError(f"material attribute {a} is not per device")
+    tau_p, tau_c, tau_k = taus
+    phi, phin, phip, jn, jp = at(s_n)
+    phi_f, phin_f, phip_f, jn_f, jp_f = at(s_f)
+
+    def g(y, s, graph=create_graph):
+        return torch.autograd.grad(y.sum(), s, create_graph=graph, retain_graph=True)[0] / L
+
+    phi_xx = g(g(phi, s_n, True), s_n)
+    n, p = dd.n_density(m, phi, phin), dd.p_density(m, phi, phip)
+    R = dd.recombination(m, n, p)
+    nf, pf = dd.n_density(m, phi_f, phin_f), dd.p_density(m, phi_f, phip_f)
+    return {"poisson": poisson(m.eps, phi_xx, n, p, ndop, tau_p),
+            "continuidad_n": continuity(g(jn, s_n), G, R, gmax, "n", tau_c),
+            "continuidad_p": continuity(g(jp, s_n), G, R, gmax, "p", tau_c),
+            "transporte_n": transport(jn_f, m.mn, nf, g(phin_f, s_f), jgen, tau_k),
+            "transporte_p": transport(jp_f, m.mp, pf, g(phip_f, s_f), jgen, tau_k)}

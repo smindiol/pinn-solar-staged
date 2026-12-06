@@ -6,7 +6,8 @@ test under tests/.
 """
 
 __all__ = ["data", "scaling", "ansatz", "carriers", "residuals", "loss", "weights", "optimizers",
-           "config", "units", "stats", "pce", "diagnostics", "network", "training", "steps", "physics_r19"]
+           "config", "units", "stats", "pce", "diagnostics", "network", "training", "steps", "physics_r19", "dpv_set", "state_network", "state_decoder", "sampling",
+           "evaluation", "train_r19"]
 
 __implementation__ = {
     # The managed revision this declaration is bound to -- a filename under
