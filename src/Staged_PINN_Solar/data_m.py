@@ -33,7 +33,6 @@ import h5py
 import numpy as np
 
 from . import data
-from .ansatz import normalize_xi
 from .scaling import Scales
 
 __provenance__ = {
@@ -173,6 +172,15 @@ def split_m(root=None, rows: list | None = None) -> data.Split:
         out[r["split"]].append(DeviceRefM(r["group"], r["material"], r["origin"], source_file(root, r["material"]),
                                           int(r["n_voltajes"])))
     return data.Split(out["train"], out["val"], out["test"])
+
+
+def normalize_xi(xi: dict, specs) -> np.ndarray:
+    """Eq. 25: xi_hat_j = (g_j(xi_j) - g_j^min) / (g_j^max - g_j^min), g_j = log10 or identity, train min / max."""
+    out = []
+    for name, kind, lo, hi in specs:
+        g = (lambda v: np.log10(v)) if kind == "log" else (lambda v: v)
+        out.append((g(xi[name]) - g(lo)) / (g(hi) - g(lo)))
+    return np.asarray(out)
 
 
 def xi_specs(rows: list[dict]) -> tuple:
