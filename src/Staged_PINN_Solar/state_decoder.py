@@ -27,7 +27,7 @@ from .dpv_set import N, DeviceSet
 from .scaling import Scales
 
 __provenance__ = {
-    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
     "sections": ["10"],
     "equations": ["9", "20", "34", "44", "45"],
     "invariants": [

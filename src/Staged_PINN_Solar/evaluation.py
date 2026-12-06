@@ -26,7 +26,7 @@ from .scaling import Scales
 from .state_decoder import DecoderScales, context, evaluate_at, fields_and_refs
 
 __provenance__ = {
-    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
     "sections": ["10", "11"],
     "equations": ["20", "48"],
     "invariants": [

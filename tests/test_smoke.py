@@ -23,7 +23,7 @@ MODULES = [
     "Staged_PINN_Solar.evaluation",
     "Staged_PINN_Solar.train_r19",
 ]
-REVISION = "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md"
+REVISION = "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md"
 
 
 def _unanswered(value: str) -> bool:

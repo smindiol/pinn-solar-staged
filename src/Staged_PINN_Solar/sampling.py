@@ -15,7 +15,7 @@ import torch
 from .dpv_set import N, DeviceSet
 
 __provenance__ = {
-    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
     "sections": ["11"],
     "equations": [],
     "invariants": [

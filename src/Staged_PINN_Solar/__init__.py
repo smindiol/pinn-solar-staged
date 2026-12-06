@@ -16,7 +16,7 @@ __implementation__ = {
     # document label instead, so each skill reads its own lineage:
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
     "revision": {
-        "proposal": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+        "proposal": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
         "experiments": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v28.md",
     },
 

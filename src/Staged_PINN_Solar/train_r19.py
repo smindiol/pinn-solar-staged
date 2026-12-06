@@ -35,7 +35,7 @@ from .state_decoder import DecoderScales, evaluate_at, fields_and_refs
 from .state_network import StateNetwork
 
 __provenance__ = {
-    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
     "sections": ["11"],
     "equations": ["19", "49"],
     "invariants": [

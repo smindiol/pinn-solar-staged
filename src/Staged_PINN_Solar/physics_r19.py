@@ -25,7 +25,7 @@ import torch
 from . import dpv_discrete as dd
 
 __provenance__ = {
-    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
     "sections": ["11"],
     "equations": ["48", "49"],
     "invariants": [

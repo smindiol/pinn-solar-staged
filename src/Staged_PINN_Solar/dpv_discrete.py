@@ -35,7 +35,7 @@ except ImportError:  # numpy-only environments
     torch = None
 
 __provenance__ = {
-    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
     "sections": ["3", "10", "11"],
     "equations": ["4", "8"],
     "invariants": [

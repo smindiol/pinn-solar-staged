@@ -30,7 +30,7 @@ from . import dpv_discrete as dd
 from .scaling import Scales
 
 __provenance__ = {
-    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
     "sections": ["1"],
     "equations": ["1", "2", "3", "25", "28", "40"],
     "invariants": [
