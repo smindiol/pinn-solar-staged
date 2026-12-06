@@ -6,7 +6,7 @@ per-device normalized coordinate of Eq. (2). The proposal leaves `C0` and
 `mu0` as free choices of the nondimensionalization; the defaults below
 (`C0 = 1e19 cm^-3`, `mu0 = 1 cm^2/(V s)`) are the values that reproduce the
 dPV dataset's stored coordinate and generation (measured, see
-`data.py`), not a number taken from the proposal.
+`dpv_device.py`), not a number taken from the proposal.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from math import sqrt
 import numpy as np
 
 __provenance__ = {
-    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r04.md",
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
     "sections": ["2"],
     "equations": ["1", "2"],
     "invariants": [

@@ -35,6 +35,17 @@ except ImportError:  # numpy-only environments
     torch = None
 
 __provenance__ = {
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "sections": ["3", "10", "11"],
+    "equations": ["4", "8"],
+    "invariants": [
+        "numpy_and_torch_give_the_same_F",
+        "bernoulli_factor_is_continuous_across_the_taylor_switch",
+        "torch_gradient_is_finite_through_the_sg_currents",
+        "sg_faces_reproduce_the_stored_dpv_currents",
+        "voltage_is_added_at_x_equal_L_and_terminal_current_matches",
+        "convergence_mask_keeps_almost_every_stored_cell",
+    ],
     "source": "deltapv master: physics.py, recomb.py, current.py, ddiff.py, poisson.py, bcond.py, residual.py",
     "validation": "analysis/nightlab/dpv_F/validate_dpv_F.py on 2024 base-B devices, 2026-11-18",
     "guide": "docs/dpv-canonical.md",
@@ -137,8 +148,8 @@ class Cell:
 
 
 def cell_from_device(dev, material: str, scales=None) -> Cell:
-    """Build the deltapv cell of a loaded base-B / E1 device (`data.Device`) without re-deriving units."""
-    from . import data
+    """Build the deltapv cell of a loaded base-B device (`dpv_device.Device`) without re-deriving units."""
+    from . import dpv_device as data
     from .scaling import Scales
 
     scales = scales or Scales()

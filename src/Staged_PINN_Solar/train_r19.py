@@ -26,7 +26,7 @@ from pathlib import Path
 
 import torch
 
-from . import data_m
+from . import dpv_device
 from . import physics_r19 as P19
 from .dpv_set import DeviceSet, fixed_root, load_devices, load_panel, split_refs
 from .evaluation import CHANNELS, validate
@@ -97,7 +97,7 @@ def load_sets(validate_on: str, device):
     """train, the validation cohorts and the train input specs (test is never read)."""
     root = fixed_root()
     refs, rows = split_refs(root, "train")
-    specs = data_m.xi_specs(rows)
+    specs = dpv_device.xi_specs(rows)
     train = DeviceSet(load_devices(refs, specs), device)
     val = DeviceSet(load_devices(split_refs(root, "val")[0], specs), device)
     if set(train.uids) & set(val.uids):

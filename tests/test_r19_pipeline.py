@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 import torch
 
-from Staged_PINN_Solar import data_m, dpv_set, evaluation, sampling, state_decoder, train_r19
+from Staged_PINN_Solar import dpv_device, dpv_set, evaluation, sampling, state_decoder, train_r19
 from Staged_PINN_Solar import dpv_discrete as dd
 from Staged_PINN_Solar import physics_r19 as P19
 from Staged_PINN_Solar.state_network import StateNetwork, features
@@ -25,7 +25,7 @@ F64 = torch.float64
 @pytest.fixture(scope="module")
 def train_subset():
     refs, rows = dpv_set.split_refs(ROOT, "train")
-    specs = data_m.xi_specs(rows)
+    specs = dpv_device.xi_specs(rows)
     picked, seen = [], {}
     for r in refs:
         if seen.get(r.material, 0) < 2:
@@ -60,7 +60,7 @@ def test_test_split_is_never_loaded(tmp_path):
 @needs_data
 def test_inputs_are_train_minmax_onehot_and_junction(train_subset):
     data, refs = train_subset
-    n_par = len(data_m.XI_PARAMS)
+    n_par = len(dpv_device.XI_PARAMS)
     x = data.x.double()
     assert x.shape[1] == n_par + len(dpv_set.MATERIALS) + 1
     assert bool(((x[:, :n_par] >= 0) & (x[:, :n_par] <= 1)).all())

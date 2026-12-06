@@ -5,7 +5,7 @@ Each module declares the sections and equations it implements in
 test under tests/.
 """
 
-__all__ = ["scaling", "carriers", "residuals", "data", "data_m", "dpv_discrete", "pce",
+__all__ = ["scaling", "dpv_device", "dpv_discrete", "pce",
            "dpv_set", "state_network", "state_decoder", "sampling", "physics_r19", "evaluation", "train_r19",
            "e14"]
 

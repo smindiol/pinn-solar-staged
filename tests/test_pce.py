@@ -1,12 +1,11 @@
-"""Level 2 invariants of pce.py (Eqs. 13-14: terminal current, calcPmax, J-V summary, pce_check)."""
+"""Invariants of pce.py (dPV calcPmax and the J-V summary behind the PCE measures of E14)."""
 
 from __future__ import annotations
 
 import numpy as np
 import pytest
 
-from Staged_PINN_Solar import data, pce
-from Staged_PINN_Solar.scaling import Scales
+from Staged_PINN_Solar import pce
 
 
 def test_calcpmax_exact_on_quadratic_power() -> None:
@@ -45,33 +44,3 @@ def test_jv_summary_of_a_known_diode_curve() -> None:
 def test_relative_error_percent() -> None:
     assert pce.relative_error_percent(0.18, 0.20) == pytest.approx(10.0)
     assert np.isnan(pce.relative_error_percent(float("nan"), 0.2))
-
-
-needs_dataset = pytest.mark.skipif(not (data.default_root() / "s1").exists(),
-                                   reason="dPV reference set not available")
-
-
-@needs_dataset
-def test_stored_pce_reproduced_on_dataset_devices() -> None:
-    """Prerequisite of the protocol: the evaluator reproduces Device.pce from the stored currents."""
-    refs = data.inventory()[:6] + data.inventory()[-6:]
-    rec = pce.check_devices(refs, Scales(), tolerance=1e-6)
-    assert rec["n_devices"] == 12 and rec["passed"] is True
-    assert max(r["rel_error"] for r in rec["devices"].values()) < 1e-6
-
-
-def test_pce_check_records_tolerance_and_verdict() -> None:
-    """The output carries the explicit tolerance and a pass/fail that can be False."""
-    class _Dev:                                   # one curve whose stored pce disagrees with its currents
-        pass
-    scales = Scales()
-    n = 30
-    V = 0.05 * np.arange(6)
-    jd = np.array([20.0, 19.0, 15.0, 4.0, -3.0, -9.0]) * 1e-3 / scales.J0
-    dev = _Dev()
-    dev.V, dev.J_n, dev.J_p = V, np.tile(jd[:, None], (1, n)), np.zeros((6, n))
-    dev.pce, dev.p_in_std = 0.5, 900.0
-    dev.ref = type("R", (), {"uid": "x"})()
-    rec = pce.check_device_objects([dev], scales, tolerance=1e-6)
-    assert rec["tolerance"] == 1e-6 and rec["passed"] is False
-    assert rec["devices"]["x"]["rel_error"] > 1e-6

@@ -1,4 +1,4 @@
-"""E14 measurements on the full J-V curve read without the Vmp oracle (experiments v27, E14).
+"""E14 measurements on the full J-V curve read without the Vmp oracle (experiments v28, E14).
 
 The network is trained only on the nine MPP-window states (E12 loss for `all`, E11 control for `control`); E14 changes
 nothing in training. After training, the terminal current T is predicted at every stored voltage of each validation
@@ -28,7 +28,7 @@ from collections.abc import Sequence
 import numpy as np
 
 __provenance__ = {
-    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v27.md",
+    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v28.md",
     "sections": ["E14"],
     "experiments": ["E14"],
     "invariants": [

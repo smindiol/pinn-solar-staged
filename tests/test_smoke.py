@@ -2,7 +2,7 @@
 
 Smoke never asserts mathematics; it asserts the code is reachable and every
 public entry point returns something of the right shape. Mathematical claims
-belong in test_invariants.py.
+belong in the invariant tests of each module.
 
 Until step 9 has run, this file is red on purpose: `MODULES` names a module
 nobody has written yet, and `REVISION` the revision step 8 declares.

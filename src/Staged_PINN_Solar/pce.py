@@ -1,30 +1,25 @@
-"""Terminal current, J-V sweep and conversion efficiency (r10 Eqs. 13-14, handoff/historial-TDG, Section 5) and the
-`pce_check` prerequisite. (r03 numbers its own Eqs. 13-14 differently: they are the lambda update and L-BFGS.)
+"""J-V sweep and conversion efficiency: dPV's `spline.calcPmax` and the per-curve summary (Voc, Jsc, Vmp, FF, PCE)
+behind the full-curve PCE measures of E14 (experiments v28).
 
-dPV's `spline.calcPmax` is reimplemented as in the previous TDG implementation (a piecewise quadratic
-through (V_j, V_j J_j) with continuous slope and a = 0 on the first piece); the standard-spectrum power
-of Eq. 14's denominator is the per-device stored `P_in_std`. `check_devices` reproduces the stored PCE
-(Device.pce) from the stored interface currents and, separately, from the stored potentials.
+`calcPmax` is reimplemented as in the previous TDG implementation (a piecewise quadratic through (V_j, V_j J_j)
+with continuous slope and a = 0 on the first piece); the standard-spectrum power of the denominator is the
+per-device stored `P_in_std`.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-from . import carriers, residuals
-from .scaling import Scales
 
 __provenance__ = {
-    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v03.md",
-    "sections": ["E1", "E2", "E3", "E4", "E5"],
-    "experiments": ["E1", "E2", "E3", "E4", "E5"],
+    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v28.md",
+    "sections": ["E14"],
+    "experiments": ["E14"],
     "invariants": [
         "calcpmax_exact_on_quadratic_power",
         "sweep_is_cut_where_dpv_stops",
         "jv_summary_of_a_known_diode_curve",
         "relative_error_percent",
-        "stored_pce_reproduced_on_dataset_devices",
-        "pce_check_records_tolerance_and_verdict",
     ],
 }
 
@@ -101,62 +96,3 @@ def jv_summary(v, j_acm2, p_in_std: float = DEFAULT_P_IN_STD) -> dict:
 def relative_error_percent(pce_pred: float, pce_ref: float) -> float:
     """The metric of the protocol: |eta - eta_ref| / eta_ref in percent (NaN stays NaN)."""
     return 100.0 * abs(pce_pred - pce_ref) / abs(pce_ref)
-
-
-def terminal_current_stored(dev, scales: Scales) -> np.ndarray:
-    """Eq. 13 on the dPV interface currents: J_0 times the spatial mean of J_n + J_p, per voltage [A/cm^2]."""
-    return scales.J0 * np.mean(np.asarray(dev.J_n) + np.asarray(dev.J_p), axis=-1)
-
-
-def terminal_current_profile(dev, scales: Scales) -> np.ndarray:
-    """Eq. 13 as written: J_0 delta mean(mu_n n dphi_n/dx + mu_p p dphi_p/dx), potentials differentiated on dPV's nodes."""
-    from .data import device_material
-
-    m = device_material(dev, scales)
-    n = carriers.electron_density(dev.phi, dev.phi_n, m)
-    p = carriers.hole_density(dev.phi, dev.phi_p, m)
-    xh = dev.x_hat
-    jn = residuals.current_density(m.mu_n, n, np.gradient(dev.phi_n, xh, axis=-1), dev.delta(scales))
-    jp = residuals.current_density(m.mu_p, p, np.gradient(dev.phi_p, xh, axis=-1), dev.delta(scales))
-    return scales.J0 * np.mean(jn + jp, axis=-1)
-
-
-def check_device_objects(devs, scales: Scales, tolerance: float, profile_tolerance: float | None = None) -> dict:
-    """The record of `pce_check`: per-device relative error of the reproduced PCE, the tolerance and a verdict."""
-    out = {}
-    worst_stored, worst_profile = 0.0, None
-    for dev in devs:
-        v = np.asarray(dev.V)
-        s = jv_summary(v, terminal_current_stored(dev, scales), dev.p_in_std)
-        rec = {"pce": s["pce"], "pce_ref": float(dev.pce),
-               "rel_error": abs(s["pce"] - dev.pce) / abs(dev.pce) if np.isfinite(s["pce"]) else float("inf")}
-        worst_stored = max(worst_stored, rec["rel_error"])
-        if hasattr(dev, "phi"):
-            sp = jv_summary(v, terminal_current_profile(dev, scales), dev.p_in_std)
-            rec["pce_profile"] = sp["pce"]
-            rec["profile_rel_error"] = (abs(sp["pce"] - dev.pce) / abs(dev.pce)
-                                        if np.isfinite(sp["pce"]) else float("inf"))
-            worst_profile = max(worst_profile or 0.0, rec["profile_rel_error"])
-        out[dev.ref.uid] = rec
-    rec = {"n_devices": len(out), "tolerance": tolerance, "max_rel_error": worst_stored,
-           "passed": bool(len(out) and worst_stored <= tolerance), "devices": out,
-           "evaluator": "stored interface currents (dPV operator), Eq. 13 mean over nodes + calcPmax, Eq. 14"}
-    if worst_profile is not None:
-        ptol = profile_tolerance if profile_tolerance is not None else tolerance
-        rec.update(profile_tolerance=ptol, profile_max_rel_error=worst_profile,
-                   profile_passed=bool(worst_profile <= ptol))
-    return rec
-
-
-def check_devices(refs, scales: Scales, tolerance: float, profile_tolerance: float | None = None,
-                  progress=None) -> dict:
-    """`check_device_objects` over dataset references, streaming one device at a time."""
-    from .data import load_device
-
-    def gen():
-        for k, r in enumerate(refs):
-            yield load_device(r)
-            if progress:
-                progress(k + 1, len(refs))
-
-    return check_device_objects(gen(), scales, tolerance, profile_tolerance)

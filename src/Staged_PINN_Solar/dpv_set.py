@@ -25,7 +25,7 @@ import h5py
 import numpy as np
 import torch
 
-from . import data_m, pce
+from . import dpv_device, pce
 from . import dpv_discrete as dd
 from .scaling import Scales
 
@@ -56,7 +56,7 @@ PANEL_SITES = (("local", 91), ("universidad", 88))
 F64 = torch.float64
 
 
-class FixedRef(data_m.DeviceRefM):
+class FixedRef(dpv_device.DeviceRefM):
     """A device of a base_fixed file: its group lives at `<material>/<group>` inside `source`."""
 
     @property
@@ -79,7 +79,7 @@ def split_refs(root: Path, split: str):
             raise ValueError(f"unexpected split file: {path}")
         refs = [FixedRef(uid, material, str(g.attrs["origin"]), path, int(g.attrs["n_voltajes"]))
                 for material, group in file.items() for uid, g in group.items()]
-        rows = [{name: float(file[ref.uid].attrs[name]) for name, _ in data_m.XI_PARAMS}
+        rows = [{name: float(file[ref.uid].attrs[name]) for name, _ in dpv_device.XI_PARAMS}
                 for ref in refs] if split == "train" else None
     return refs, rows
 
@@ -89,7 +89,7 @@ def load_devices(refs, specs):
     sc = Scales()
     out = []
     for ref in refs:
-        dev = data_m.load_device(ref, specs)
+        dev = dpv_device.load_device(ref, specs)
         out.append((ref, dev, dd.cell_from_device(dev, ref.material, sc)))
     return out
 

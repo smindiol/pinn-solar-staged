@@ -13,11 +13,11 @@ import numpy as np
 import pytest
 import torch
 
-from Staged_PINN_Solar import data_m, dpv_discrete as dd
+from Staged_PINN_Solar import dpv_device, dpv_discrete as dd
 from Staged_PINN_Solar.scaling import Scales
 
 BASE_B = Path(os.environ.get("DPV_BASE_B", str(Path.home() / "smindiola/data/base_b")))
-needs_data = pytest.mark.skipif(not (BASE_B / data_m.SPLIT_FILE).is_file(), reason="base B not available")
+needs_data = pytest.mark.skipif(not (BASE_B / dpv_device.SPLIT_FILE).is_file(), reason="base B not available")
 
 
 def _synthetic_cell(N=40, seed=0):
@@ -64,14 +64,14 @@ def test_torch_gradient_is_finite_through_the_sg_currents():
 
 
 def _devices(k_per_material=3):
-    rows = data_m.read_split(BASE_B, origins=None)
-    specs = data_m.xi_specs([r for r in rows if r["split"] == "train"])
-    sp = data_m.split_m(BASE_B, rows)
+    rows = dpv_device.read_split(BASE_B)
+    specs = dpv_device.xi_specs([r for r in rows if r["split"] == "train"])
+    sp = dpv_device.split_refs(BASE_B, rows)
     seen, out = {}, []
-    for ref in sp.train + sp.val + sp.test:
+    for ref in sp["train"] + sp["val"] + sp["test"]:
         if seen.get(ref.material, 0) < k_per_material and ref.source.is_file():
             seen[ref.material] = seen.get(ref.material, 0) + 1
-            out.append((ref, data_m.load_device(ref, specs)))
+            out.append((ref, dpv_device.load_device(ref, specs)))
     return out
 
 
