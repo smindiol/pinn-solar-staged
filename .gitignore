@@ -4,3 +4,8 @@ __pycache__/
 .implementation/
 *.egg-info/
 .Rhistory
+
+# Run outputs and checkpoints stay local (too large for GitHub; experiments v29)
+Staged-PINN-Solar/Results/
+Staged-PINN-Solar/Models/*
+!Staged-PINN-Solar/Models/.gitkeep
