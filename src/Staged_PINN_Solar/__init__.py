@@ -6,7 +6,7 @@ test under tests/.
 """
 
 __all__ = ["data", "scaling", "ansatz", "carriers", "residuals", "loss", "weights", "optimizers",
-           "config", "units", "stats", "pce", "diagnostics", "network", "training", "steps"]
+           "config", "units", "stats", "pce", "diagnostics", "network", "training", "steps", "physics_r19"]
 
 __implementation__ = {
     # The managed revision this declaration is bound to -- a filename under
@@ -15,8 +15,8 @@ __implementation__ = {
     # document label instead, so each skill reads its own lineage:
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
     "revision": {
-        "proposal": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r04.md",
-        "experiments": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v03.md",
+        "proposal": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+        "experiments": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v28.md",
     },
 
     # What kind of prediction the protocol assumes, over which unit,

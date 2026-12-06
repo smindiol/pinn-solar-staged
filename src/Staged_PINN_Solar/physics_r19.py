@@ -1,0 +1,95 @@
+"""Continuous physics loss of proposal r19, Section 11 (Eqs. 48-49).
+
+The residuals are evaluated on tensors the caller has already differentiated (automatic differentiation of the
+network, `d/dx = (1/L) d/ds`), in deltapv's dimensionless units, with densities and recombination from
+`dpv_discrete`:
+
+    r_P    = (-eps phi'' - (p - n + N_dop)) / (q* tau_P),   q* = max(n, p, |N_dop|), evaluated without gradient
+    r_C    = (J_n' + G - R) / (G_max tau_C)                  (electron continuity; the hole one is -r_C)
+    r_K,q  = (J_q - mu_q c_q phi_q') / (J_gen tau_K)          (Eq. 6 as is, in the scale of the generation)
+
+with tau_P = tau_C = tau_K = 1e-2. The transport residual carries no face width and no density divisor: r18's
+Eq. 48 divided it by mu c (detached) and multiplied it by the face width, which weighted a minority carrier's error
+by exp(2 Delta) and drove the explosions of E12-E14. Here the densities keep their gradient.
+
+The loss (Eq. 49) is the mean of squares over the admitted points of each residual, and
+L = 10 L_d + L_P + L_C + L_Kn + L_Kp; the hole continuity term is computed for the record only.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+
+import torch
+
+__provenance__ = {
+    "revision": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r19.md",
+    "sections": ["11"],
+    "equations": ["48", "49"],
+    "invariants": [
+        "transport_residual_is_eq6_in_generation_scale",
+        "transport_residual_has_no_density_divisor",
+        "transport_gradient_flows_through_density",
+        "poisson_residual_divides_by_detached_qstar",
+        "continuity_residual_signs_and_scale",
+        "admitted_points_exclude_contact_and_junction",
+        "masked_mean_square_ignores_excluded_points",
+        "loss_weights_are_ten_and_one",
+    ],
+}
+
+TAU_P = 1e-2
+TAU_C = 1e-2
+TAU_K = 1e-2
+DATA_WEIGHT = 10.0
+PHYSICS_TERMS = ("poisson", "continuidad_n", "continuidad_p", "transporte_n", "transporte_p")
+GRADIENT_TERMS = ("poisson", "continuidad_n", "transporte_n", "transporte_p")
+
+
+def poisson(eps, phi_xx, n, p, ndop, tau: float = TAU_P):
+    """r_P of Eq. 48 at nodes; the local scale q* is evaluated without gradient."""
+    qstar = torch.maximum(torch.maximum(n, p), ndop.abs()).detach()
+    return (-eps * phi_xx - (p - n + ndop)) / qstar / tau
+
+
+def continuity(j_x, G, R, gmax, carrier: str, tau: float = TAU_C):
+    """r_C of Eq. 48 for electrons ('n': J' + G - R) or holes ('p': J' - G + R), scaled by the device's G_max."""
+    if carrier == "n":
+        return (j_x + G - R) / gmax / tau
+    if carrier == "p":
+        return (j_x - G + R) / gmax / tau
+    raise ValueError(f"carrier must be 'n' or 'p', got {carrier!r}")
+
+
+def transport(J, mu, density, dphi_q, jgen, tau: float = TAU_K):
+    """r_K of Eq. 48 at faces: Eq. 6 as is, divided by J_gen and tau_K. No face width, no density divisor."""
+    return (J - mu * density * dphi_q) / jgen / tau
+
+
+def node_mask(idx, junction):
+    """Admitted nodes of r_P and r_C: not the contact node 0 and not junction - 1 .. junction + 2 (Section 11)."""
+    ju = junction[:, None] if junction.dim() == 1 else junction
+    return (idx >= 1) & ((idx < ju - 1) | (idx > ju + 2))
+
+
+def face_mask(idx, junction):
+    """Admitted faces of r_K: not junction - 2 .. junction + 2 (Section 11)."""
+    ju = junction[:, None] if junction.dim() == 1 else junction
+    return (idx < ju - 2) | (idx > ju + 2)
+
+
+def masked_mean_square(r, mask):
+    """<r^2> over the admitted points (L_k of Eq. 49)."""
+    m = mask.to(r.dtype)
+    return (r.square() * m).sum() / m.sum()
+
+
+def total_loss(data_terms: Mapping, physics_terms: Mapping, physics_weight: float = 1.0):
+    """L of Eq. 49: 10 * sum of the data terms + physics_weight * (L_P + L_C + L_Kn + L_Kp).
+
+    physics_weight is 1 for the physics arm and 0 for the control arm, which computes the physics terms only for the
+    record. The hole continuity term never enters the sum."""
+    loss = DATA_WEIGHT * sum(data_terms.values())
+    if physics_weight:
+        loss = loss + physics_weight * sum(physics_terms[k] for k in GRADIENT_TERMS)
+    return loss
