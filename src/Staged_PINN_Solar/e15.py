@@ -1,4 +1,4 @@
-"""E15 measures and verdict (experiments v32, E15): r20 physics against control on seeds 2 and 3.
+"""E15 measures and verdict (experiments v33, E15): r20 physics against control on seeds 2 and 3.
 
 Pure functions over the arrays `eval_e15` writes and the history.json `train_r19` writes; nothing here touches a
 network or a file. It also holds the one training input E15 declares, the five data scales `DATA_SCALES` of the
@@ -28,7 +28,7 @@ from collections.abc import Mapping, Sequence
 import numpy as np
 
 __provenance__ = {
-    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v32.md",
+    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v33.md",
     "sections": ["E15"],
     "experiments": ["E15"],
     "invariants": [
@@ -60,7 +60,7 @@ LOW_BAND_V = 0.15
 BANDS = ("low", "window", "voc")
 CROSSINGS = ("premature", "absent", "multiple")
 DATA_CHANNELS = ("phi", "phi_n", "phi_p", "Jn", "Jp")
-# The five fixed data scales s_c of Eq. 49, declared in the parameters table of experiments v32, E15.
+# The five fixed data scales s_c of Eq. 49, declared in the parameters table of experiments v33, E15.
 DATA_SCALES = {"phi": 0.00865213119493999, "phi_n": 0.014670124485981616, "phi_p": 0.009359910209395628,
                "Jn": 0.0016446567037440676, "Jp": 0.0016811414010394349}
 RESIDUAL_KEYS = {"p95_poisson": "p95dev_poisson", "p95_continuity": "p95dev_continuidad_n",
@@ -307,7 +307,7 @@ def _fmt(x, nd=4):
 
 def report(result: Mapping) -> str:
     """The four report tables of E15 and the verdict line, as Markdown."""
-    L = [f"# E15 (experiments v32): r20 physics vs control, {result['devices']} validation devices, last", "",
+    L = [f"# E15 (experiments v33): r20 physics vs control, {result['devices']} validation devices, last", "",
          "| Training | Parameters of last finite | Largest ratio over epoch 1 | Term and epoch | "
          "Epochs above the limit |", "| --- | --- | --- | --- | --- |"]
     for key, t in result["stability"].items():

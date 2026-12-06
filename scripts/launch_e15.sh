@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# E15 (experiments v32): train one arm and seed with the r20 physics (train_r19) on the workstation.
+# E15 (experiments v33): train one arm and seed with the r20 physics (train_r19) on the workstation.
 #
 #   launch_e15.sh <all|control> <seed>
 #
 # Runs from the code copy deployed under the data partition and writes every output there:
 #   $E15_RUNS/<arm>/seed_<seed>/   (history.json, last.pt, best_pce.pt, best_phys.pt, epNNN.pt, DONE)
 #   $E15_RUNS/logs/<arm>_seed_<seed>.log
-# The data scales are the constants of experiments v31 (e15.DATA_SCALES); nothing is read from another run.
+# The data scales are the constants of experiments v33 (e15.DATA_SCALES); nothing is read from another run.
 # The seed-0 rehearsal uses this same script: E15_RUNS=$E15_BASE/ensayo EPOCHS=3 launch_e15.sh all 0
 # train_r19 creates the run folder itself and refuses an existing one, so this script never creates it.
 # Launch only through ~/smindiola/gpu_launch.sh, with the operator's authorization.

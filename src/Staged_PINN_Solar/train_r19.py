@@ -2,7 +2,7 @@
 
 Per step: BATCH = 64 train MPP-window states (reshuffled every epoch with the seed's CPU generator);
   data     the five decoded outputs against the stored state on the 500 nodes / 499 faces, mean((e / s_c)^2) per
-           channel with the fixed per-channel scales s_c declared in experiments v32 (`e15.DATA_SCALES`);
+           channel with the fixed per-channel scales s_c declared in experiments v33 (`e15.DATA_SCALES`);
   physics  the Eq. 48 residuals at the 200 points of `sampling.draw` (seed's device generator), masked mean of
            squares (`physics_r19`);
   loss     Eq. 49: 10 sum(data) + w (L_P + L_C + L_Kn + L_Kp), w = 1 for arm 'all' and 0 for arm 'control' (which

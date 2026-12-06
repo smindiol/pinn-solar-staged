@@ -17,7 +17,7 @@ __implementation__ = {
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
     "revision": {
         "proposal": "research-concept-entrenamiento-por-etapas-de-una-pinn-no-lineal-para-el-model-r20.md",
-        "experiments": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v32.md",
+        "experiments": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v33.md",
     },
 
     # What kind of prediction the protocol assumes, over which unit,
@@ -182,7 +182,7 @@ __levels__: list = ["full"]
 #             "placement": "local",
 #         },
 #     }
-# E15 (experiments v32) runs on the workstation through scripts/launch_e15.sh and scripts/eval_e15.sh, launched by
+# E15 (experiments v33) runs on the workstation through scripts/launch_e15.sh and scripts/eval_e15.sh, launched by
 # the operator with gpu_launch.sh; it declares no step for the forge to walk.
 __steps__: dict = {}
 

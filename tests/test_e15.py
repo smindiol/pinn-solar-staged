@@ -1,4 +1,4 @@
-"""E15 measures and verdict (experiments v32, E15): one test per invariant in e15.__provenance__."""
+"""E15 measures and verdict (experiments v33, E15): one test per invariant in e15.__provenance__."""
 
 from __future__ import annotations
 
@@ -100,7 +100,7 @@ def test_summary_counts_devices_within_one_percent():
 
 
 def test_data_scales_are_the_declared_constants():
-    # the five s_c of the parameters table of experiments v32, E15, and train_r19 trains with exactly these
+    # the five s_c of the parameters table of experiments v33, E15, and train_r19 trains with exactly these
     from Staged_PINN_Solar import train_r19
 
     assert e15.DATA_SCALES == {"phi": 0.00865213119493999, "phi_n": 0.014670124485981616,

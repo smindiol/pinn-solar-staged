@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E15 (experiments v32): evaluate one finished training on the 374 validation devices, or write the verdict.
+# E15 (experiments v33): evaluate one finished training on the 374 validation devices, or write the verdict.
 #
 #   eval_e15.sh evaluate <all|control> <seed>     -> $E15_RUNS/eval/<arm>_seed<seed>.npz / .json
 #   eval_e15.sh verdict [seed ...]                -> $E15_RUNS/eval/e15_verdict.json / .md (default seeds 2 3)

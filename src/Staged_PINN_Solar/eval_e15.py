@@ -1,4 +1,4 @@
-"""E15 evaluation and verdict (experiments v32, E15): `last` of every training on the 374 validation devices.
+"""E15 evaluation and verdict (experiments v33, E15): `last` of every training on the 374 validation devices.
 
   evaluate  one training: refuses a run whose history.json is not E15's arm and seed at the declared epochs or whose
             training did not finish; then, on the 195 val + 179 panel devices as ONE set, the full curve read
@@ -26,7 +26,7 @@ import numpy as np
 from . import e15
 
 __provenance__ = {
-    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v32.md",
+    "revision": "experiments-protocolo-experimental-de-la-pinn-por-etapas-sobre-dpv-v33.md",
     "sections": ["E15"],
     "experiments": ["E15"],
     "invariants": [
@@ -81,7 +81,7 @@ def evaluate(run: Path, arm: str, seed: int, out: Path, epochs: int = e15.EPOCHS
     state = torch.load(Path(run) / "last.pt", map_location="cpu", weights_only=True)
     if int(state["epoch"]) != epochs:
         raise SystemExit(f"{run}/last.pt: epoch {state['epoch']}, E15 reads `last` at epoch {epochs}")
-    meta = {"protocol": "experiments v32, E15", "arm": arm, "seed": seed, "checkpoint": "last",
+    meta = {"protocol": "experiments v33, E15", "arm": arm, "seed": seed, "checkpoint": "last",
             "epoch": int(state["epoch"]), "run": str(run), "commit_config": {k: cfg[k] for k in ("proposal", "lr")}}
     if not e15.params_finite(state["model"]):
         meta["finite"] = False
@@ -165,7 +165,7 @@ def verdict(runs: Path, eval_dir: Path, out: Path, seeds=e15.CRITERION_SEEDS, ep
     for arm in e15.ARMS:
         have = [rows[(arm, s)] for s in seeds if (arm, s) in rows]
         group[arm] = {m: e15.mean_sd([r[m] for r in have]) for m in e15.ROW} if len(have) == len(seeds) else None
-    result = {"protocol": "experiments v32, E15", "devices": e15.DEVICES, "seeds": list(seeds), "epochs": epochs,
+    result = {"protocol": "experiments v33, E15", "devices": e15.DEVICES, "seeds": list(seeds), "epochs": epochs,
               "stability": {f"{a}_seed{s}": t for (a, s), t in sorted(trainings.items())},
               "per_seed": {f"{a}_seed{s}": r for (a, s), r in sorted(rows.items())},
               "seed_mean_sd": group,
